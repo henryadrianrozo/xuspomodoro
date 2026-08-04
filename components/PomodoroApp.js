@@ -488,21 +488,24 @@ export default function PomodoroApp() {
           aria-label="Intention for this session"
         />
 
-        {chipRowOpen && (
-          <ChipRow
-            chips={mruChips}
-            selected={chip}
-            onPick={(name) => setChip((cur) => (cur === name ? null : name))}
-            draft={chipDraft}
-            onStartDraft={() => setChipDraft('')}
-            onDraftChange={setChipDraft}
-            onDraftKey={(e) => {
-              if (e.key === 'Escape') setChipDraft(null);
-              if (e.key === 'Enter') commitNewChip();
-            }}
-            onDraftBlur={() => setChipDraft(null)}
-          />
-        )}
+        {/* The slot is always rendered so the field above it never moves. */}
+        <div className="chip-slot">
+          {chipRowOpen && (
+            <ChipRow
+              chips={mruChips}
+              selected={chip}
+              onPick={(name) => setChip((cur) => (cur === name ? null : name))}
+              draft={chipDraft}
+              onStartDraft={() => setChipDraft('')}
+              onDraftChange={setChipDraft}
+              onDraftKey={(e) => {
+                if (e.key === 'Escape') setChipDraft(null);
+                if (e.key === 'Enter') commitNewChip();
+              }}
+              onDraftBlur={() => setChipDraft(null)}
+            />
+          )}
+        </div>
 
         <div className="stack-gap" />
 
@@ -514,8 +517,10 @@ export default function PomodoroApp() {
           ))}
         </div>
 
+        {/* No empty state on this screen. An empty dot row already says there
+            is nothing yet; a line explaining that adds nothing. */}
         <TodayDots
-          label={todaySessions.length ? `Today · ${fmtDur(todayFocus)}` : 'No sessions yet'}
+          label={todaySessions.length ? `Today · ${fmtDur(todayFocus)}` : ''}
           dots={dots}
           hovered={hoverDot}
           onEnter={setHoverDot}

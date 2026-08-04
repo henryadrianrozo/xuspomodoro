@@ -6,7 +6,7 @@
 export default function TodayDots({ label, dots, hovered, onEnter, onLeave }) {
   return (
     <div className="today">
-      <div className="today-label">{label}</div>
+      {label && <div className="today-label">{label}</div>}
       <div className="dot-row">
         {dots.map((d, i) => (
           <span

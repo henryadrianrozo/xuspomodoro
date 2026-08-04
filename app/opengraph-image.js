@@ -29,8 +29,8 @@ export default function OgImage() {
             width: 240,
             height: 240,
             borderRadius: 999,
-            background: '#e24b4a',
-            color: '#fcebeb',
+            background: '#ff3b30',
+            color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -49,9 +49,9 @@ export default function OgImage() {
             letterSpacing: '-0.01em'
           }}
         >
-          <span style={{ color: '#e24b4a' }}>X</span>
+          <span style={{ color: '#ff3b30' }}>X</span>
           <span style={{ color: '#0c0c0c' }}>Us</span>
-          <span style={{ color: '#e24b4a' }}>Pomodoro</span>
+          <span style={{ color: '#ff3b30' }}>Pomodoro</span>
         </div>
         <div style={{ display: 'flex', marginTop: 18, fontSize: 24, color: '#6a6a6a' }}>
           Simple, secure, and built to last.

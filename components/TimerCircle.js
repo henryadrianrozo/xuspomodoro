@@ -33,13 +33,10 @@ export default function TimerCircle({ variant, vars, text, aria, paused, onPress
   return (
     <div className={`circle-wrap circle--${variant}`} style={vars}>
       <button className="circle-btn" type="button" onClick={onPress} aria-label={aria}>
-        <svg
-          className="circle-ring"
-          width={geo.box}
-          height={geo.box}
-          viewBox={`0 0 ${geo.box} ${geo.box}`}
-          aria-hidden="true"
-        >
+        {/* No width or height attributes: CSS stretches this to the button and
+            the viewBox does the rest, so the ring scales with the fluid circle
+            size while every number below stays in fixed viewBox units. */}
+        <svg className="circle-ring" viewBox={`0 0 ${geo.box} ${geo.box}`} aria-hidden="true">
           {variant !== 'mini' && (
             <circle
               cx={geo.center}

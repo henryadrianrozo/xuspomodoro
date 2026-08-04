@@ -24,7 +24,7 @@ export default function AppleIcon() {
             width: 146,
             height: 146,
             borderRadius: 999,
-            background: '#e24b4a'
+            background: '#ff3b30'
           }}
         />
       </div>

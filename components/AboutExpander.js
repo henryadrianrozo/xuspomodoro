@@ -9,7 +9,7 @@ export default function AboutExpander() {
   return (
     <>
       <button type="button" className="about-toggle" onClick={() => setOpen((v) => !v)}>
-        {open ? 'Less on the technique' : 'More on the technique'}
+        {open ? 'Show less' : 'Learn more on this technique'}
       </button>
       {open && (
         <div className="about-more">

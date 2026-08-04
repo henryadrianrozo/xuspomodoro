@@ -59,10 +59,10 @@ export default function About() {
           <p>
             We are{' '}
             <span className="about-us">
-              <span className="wm-x">X</span>Us All
+              <span className="wm-x">X</span>UsAll
             </span>
             , a company that believes in technology as a tool for connection, progress, and people. We
-            make accessible, useful tools for us all.
+            make accessible, useful tools for everyone.
           </p>
         </div>
       </div>

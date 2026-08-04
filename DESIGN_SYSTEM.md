@@ -22,12 +22,16 @@ stared at for twenty-five minutes at a stretch, in every kind of room. Applied
 by setting `data-theme` on `<html>`; an inline script in `app/layout.js` does it
 before first paint so there is no flash.
 
-**2. A brand color that is not from the spectrum.** `#E24B4A`. The parent says
+**2. A brand color that is not from the spectrum.** `#FF3B30`. The parent says
 product marks take their colors from the spectrum and never invent one. This
 one is registered as an exception, the same allowance XUsNotes took for its
 violet `#7c4dff`, and for a stronger reason: the wordmark red and the focus
 timer fill are deliberately the same value. The brand color *is* the focus
 color. Splitting them would put two near-identical reds on screen at once.
+
+It lives in five files and they move together, or the tab icon and the social
+card drift away from the app: `app/globals.css` (`--focus-fill` and `--brand`),
+`lib/chrome.js`, `app/icon.svg`, `app/apple-icon.js`, `app/opengraph-image.js`.
 
 **3. Hairlines are 0.5px, not 1px.** Everything in this interface is small and
 quiet, and a 1px rule reads as heavy at this scale. Borders and dividers are
@@ -59,23 +63,33 @@ surfaces, no glows, no glassmorphism, borders do the separation work, focus is a
 ### The three timer colors
 
 Three colors, used exclusively for the timer tiers and the dots that record
-them. Fills are identical in both themes; only the outer ring track changes, so
-a running timer looks the same either way.
+them. **Bright and fully saturated**, because these are the loudest thing on
+the page and the only place where color carries meaning. Fills are identical in
+both themes; only the outer ring track changes, so a running timer looks the
+same either way.
 
-| Tier | Fill | Text on fill | Ring track (light) | Ring track (dark) |
-|---|---|---|---|---|
-| Focus | `#E24B4A` | `#FCEBEB` | `#F2CFCE` | `#4d2726` |
-| Short break | `#97C459` | `#173404` | `#DDEBC7` | `#39481f` |
-| Long break | `#AFA9EC` | `#26215C` | `#E3E1F8` | `#3b3760` |
-| Mini | `var(--surface)` + hairline | `var(--muted)` | `var(--hairline)` | `var(--hairline)` |
+| Tier | Fill | Number on fill | Contrast | Ring track (light) | Ring track (dark) |
+|---|---|---|---|---|---|
+| Focus | `#FF3B30` | `#FFFFFF` | 3.55:1 | `#FFD3D0` | `#4D1D19` |
+| Short break | `#7BE04A` | `#0C0C0C` | 11.74:1 | `#DEF7CE` | `#2E4A1B` |
+| Long break | `#8E7BFF` | `#0C0C0C` | 5.99:1 | `#DFD9FF` | `#2E2860` |
+| Mini | `var(--surface)` + hairline | `var(--muted)` | | `var(--hairline)` | `var(--hairline)` |
 
-**Text on a colored circle is always the darkest stop of the same family.**
-Never black, never white-gray. That is what keeps a 44px number on a red circle
-from reading as a warning.
+**The number on a colored circle is pure white or near-black, whichever
+actually reads.** Never a tint of the fill. The earlier palette used the
+darkest stop of each family, which at these sizes looked translucent rather
+than deliberate.
 
-`#E24B4A` also carries the wordmark and the armed "Clear all" control. No other
-accent color appears anywhere in the app. The spectrum appears exactly once, in
-the 1px bar, and it is branding: it carries no state and no progress.
+Which one is not a preference. Measured against the fills above, white manages
+only 1.67:1 on the lime and 3.27:1 on the periwinkle, so both breaks take
+near-black. On the red, white clears the 3:1 floor for large text at 3.55:1 and
+is the right call. **If you change a fill, re-measure before you keep its
+number color.**
+
+`#FF3B30` also carries the wordmark and the armed "Clear all" control, and it
+is the one colored link in the app, on the About page expander. No other accent
+appears anywhere. The spectrum appears exactly once, in the 1px bar, and it is
+branding: it carries no state and no progress.
 
 ---
 
@@ -94,12 +108,13 @@ figures make a running clock visibly shudder.
 
 Sentence case everywhere. No title case, no all caps, no small caps.
 
-Sizes in use: 51 (focus circle), 32 (page h1), 25 (break circles), 19 (About
-headings, sidebar summary numbers), 15 (body, intention input), 14 (nested About
-copy, mini circles), 13 (wordmark, today label, settings inputs), 12.5 (chips,
-Reset link, settings labels, sidebar rows), 12 (popover rows, small buttons),
-11.5 (chip helper text, dot tooltips), 11 (sidebar section labels, meta), 10.5
-(sidebar micro-actions and footnotes).
+The three circle numbers are fluid and derive from their circle size, per the
+ratios in the geometry table. Everything else is fixed: 32 (page h1), 19 (About
+headings, sidebar summary numbers), 17 (intention input), 15 (body, Reset link),
+14 (nested About copy), 13 (wordmark, today label, settings inputs), 12.5
+(chips, settings labels, sidebar rows, About expander), 12 (popover rows, small
+buttons), 11.5 (chip helper text, dot tooltips), 11 (sidebar section labels,
+meta), 10.5 (sidebar micro-actions and footnotes).
 
 The centered stack uses larger type than the sidebar and settings on purpose.
 Chrome stays quiet; the thing you actually look at while working does not.
@@ -110,21 +125,54 @@ Chrome stays quiet; the thing you actually look at while working does not.
 
 Three permanent tiers plus the mini row. **They never merge, morph, or move.**
 
-| Tier | Outer box | Circle | Ring radius | Stroke | Circumference | Text |
-|---|---|---|---|---|---|---|
-| Focus | 226 | 208 | 110 | 2.5 | 691.2 | 51 |
-| Break | 106 | 92 | 51.5 | 2 | 323.6 | 25 |
-| Mini | 53 | 44 | 25 | 1.5 | 157.1 | 14 |
+**The circles are fluid.** They scale with viewport height so the timer is as
+large as the screen allows and never overflows a short one. Only `--face` is
+clamped; `--box` and `--fs` derive from it by fixed ratios, so the three can
+never drift apart:
 
-The radius, stroke, and circumference live in `GEOMETRY` in `lib/tiers.js`; box,
-circle, and text size live on the `.circle--*` classes in `app/globals.css` as
-`--box`, `--face`, and `--fs`. **All six move together.** Circumference must
-equal `2 π r` or the arc will not read as full at rest, and box minus circle is
-the ring gap.
+| Tier | `--face` | `--box` ratio | `--fs` ratio | Rendered at 800 / 1000 / 1440 tall |
+|---|---|---|---|---|
+| Focus | `clamp(208px, 27vh, 300px)` | 1.0865 | 0.2452 | 216 / 270 / 300 |
+| Break | `clamp(92px, 12vh, 132px)` | 1.1522 | 0.2717 | 96 / 120 / 132 |
+| Mini | `clamp(58px, 7.6vh, 84px)` | 1.2045 | 0.3182 | 61 / 76 / 84 |
 
-These are one step up from the handoff's original sizes (196 / 92 / 46), which
-sat too small on a desktop screen for something meant to be read across a room.
-The proportions between the three tiers are unchanged.
+The mini tier is deliberately a larger share of the stack than the handoff's
+proportions gave it. Quick timers get reached for about as often as the
+Pomodoro does, and at the original ratio they read as a footnote.
+
+Inside each circle the ring is an SVG with a **fixed `viewBox` that stretches to
+fill `--box`**, so `GEOMETRY` in `lib/tiers.js` is in viewBox units rather than
+pixels and holds at every rendered size:
+
+| Tier | viewBox | Radius | Stroke | Circumference |
+|---|---|---|---|---|
+| Focus | 226 | 110 | 2.5 | 691.2 |
+| Break | 106 | 51.5 | 2 | 323.6 |
+| Mini | 53 | 25 | 1.5 | 157.1 |
+
+Circumference must equal `2 π r` or the arc will not read as full at rest.
+viewBox minus circle is the ring gap. Never put a `width` or `height` attribute
+back on that SVG; CSS sizing is what makes it scale.
+
+## Layout: nothing reflows
+
+The stack is **anchored to the top, not vertically centered**. Centering meant
+every element that appeared below re-centered the whole column, so opening the
+chip row dragged the intention field upward under the cursor that had just
+clicked it.
+
+Two slots hold fixed space so their contents can come and go without moving
+anything above them:
+
+- `.chip-slot`, 76px: the hint line and one row of chips. Reserved whether or
+  not the field has focus.
+- `.today`, `min-height: 38px`: one label plus one dot row, so the first
+  completed session of the day does not shove the mini timers down.
+
+Both cost a permanent gap when empty. That is the price of a screen that never
+jumps, and it is worth paying on the one control people click first. A chip list
+long enough to wrap past one row, or a day past seven sessions, will still grow
+its slot.
 
 Each circle is a button holding an absolutely positioned SVG rotated `-90deg`
 (so the drain starts at twelve o'clock) plus the filled circle. The SVG holds a
@@ -135,7 +183,10 @@ Mini timers have a single arc in `var(--subtle)` and no track.
 
 ### The four states
 
-- **Idle.** Whole number only: `25`, `5`, `15`. No colon, no seconds.
+- **Idle.** Whole number only: `25`, `5`, `15`. No colon, no seconds. No line
+  under the dots explaining that there are no sessions yet; the empty row says
+  it. The sidebar keeps its empty states, because there a blank panel is
+  genuinely ambiguous.
 - **Running.** Switches to `m:ss` immediately. The ring drains. Every other
   timer object on the page drops to `opacity: 0.4`.
 - **Paused.** The ring freezes and the fill takes

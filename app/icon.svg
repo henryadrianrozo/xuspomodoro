@@ -4,5 +4,5 @@
        The tab icon is a different thing: lib/chrome.js repaints it at runtime
        in the running tier's color, gray when idle. Keep this red in sync with
        --brand and --focus-fill in app/globals.css. -->
-  <circle cx="32" cy="32" r="26" fill="#E24B4A"/>
+  <circle cx="32" cy="32" r="26" fill="#FF3B30"/>
 </svg>

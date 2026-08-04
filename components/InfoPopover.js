@@ -27,7 +27,7 @@ export default function InfoPopover({ open, onOpen, onClose, onToggle }) {
         <div className="popover">
           <div className="popover-panel">
             <div className="popover-line">
-              A Pomodoro and quick timer that keeps everything in this browser.
+              A simple, robust Pomodoro and quick timer web app that lives entirely in your browser.
             </div>
             <div className="hair" />
             <div className="popover-rows">

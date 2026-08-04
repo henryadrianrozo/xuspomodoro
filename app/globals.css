@@ -14,20 +14,30 @@
   --muted: #6a6a6a;
   --subtle: #a4a6a8;
 
-  /* semantic timer tiers. Fills are identical in both themes; only the outer
-     ring track changes, so a running timer looks the same either way. */
-  --focus-fill: #e24b4a;
-  --focus-ink: #fcebeb;
-  --focus-track: #f2cfce;
-  --short-fill: #97c459;
-  --short-ink: #173404;
-  --short-track: #ddebc7;
-  --long-fill: #afa9ec;
-  --long-ink: #26215c;
-  --long-track: #e3e1f8;
+  /* Semantic timer tiers. Fills are identical in both themes; only the outer
+     ring track changes, so a running timer looks the same either way.
+     Bright and saturated on purpose: these are the loudest thing on the page
+     and the only place color carries meaning.
 
-  /* the one brand color, and the focus tier fill. Same value on purpose. */
-  --brand: #e24b4a;
+     The ink is whichever of pure white or near-black actually reads on the
+     fill, not a tint of it. Measured against the fills below: white clears 3:1
+     on the red at 3.55, but only manages 1.67 on the lime and 3.27 on the
+     periwinkle, so both breaks take near-black instead. */
+  --focus-fill: #ff3b30;
+  --focus-ink: #ffffff;
+  --focus-track: #ffd3d0;
+  --short-fill: #7be04a;
+  --short-ink: #0c0c0c;
+  --short-track: #def7ce;
+  --long-fill: #8e7bff;
+  --long-ink: #0c0c0c;
+  --long-track: #dfd9ff;
+
+  /* The one brand color, and the focus tier fill. Same value on purpose: the
+     brand color is the focus color. It also lives in lib/chrome.js,
+     app/icon.svg, app/apple-icon.js, and app/opengraph-image.js. Move all five
+     together or the tab icon and the social card drift from the app. */
+  --brand: #ff3b30;
 
   --scrim: rgba(0, 0, 0, 0.28);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -41,9 +51,9 @@
   --muted: #a4a6a8;
   --subtle: #6a6a6a;
 
-  --focus-track: #4d2726;
-  --short-track: #39481f;
-  --long-track: #3b3760;
+  --focus-track: #4d1d19;
+  --short-track: #2e4a1b;
+  --long-track: #2e2860;
 }
 
 * {
@@ -179,19 +189,19 @@ a:hover {
 
 /* ---------- main screen ---------- */
 
-/* The stack is centered, but the padding is deliberately bottom-heavy so it
-   sits above the optical center. Dead center reads low on a tall screen, and
-   extra dot rows grow downward from here rather than pushing the timer up. */
+/* Anchored to the top, not centered. Vertical centering is what made the whole
+   column re-center every time something appeared below it, so opening the chip
+   row dragged the intention field upward. Anchored, the field has one y
+   position for the life of the page and everything else grows downward from
+   it. Combined with the reserved slots below, nothing on this screen ever
+   reflows. */
 .app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  /* 40 + content + 120 keeps the empty stack inside an 800px tall laptop
-     screen without scrolling. Growing the bottom value further starts
-     clipping. */
-  padding: 40px 24px 120px;
+  justify-content: flex-start;
+  padding: clamp(64px, 8vh, 96px) 24px 64px;
 }
 
 /* Chrome, not content: pinned to the viewport corners rather than sitting in
@@ -229,23 +239,41 @@ a:hover {
 
 /* ---------- intention field and chips ---------- */
 
+/* Ink border and ink placeholder rather than the hairline gray used everywhere
+   else: this is the one control the page wants you to reach for first. */
 .intention {
-  width: 360px;
+  width: 400px;
   max-width: 100%;
-  height: 44px;
+  height: 52px;
   border-radius: 999px;
-  border: 0.5px solid var(--hairline);
+  border: 0.5px solid var(--ink);
   background: var(--bg);
-  padding: 0 18px;
-  font-size: 15px;
+  padding: 0 20px;
+  font-size: 17px;
   outline: none;
   text-align: center;
+}
+
+.intention::placeholder {
+  color: var(--ink);
 }
 
 /* Once the field has focus the prompt has done its job, and leaving it under a
    blinking caret reads as text that will not delete. */
 .intention:focus::placeholder {
   color: transparent;
+}
+
+/* The chip area occupies a fixed slot whether or not it has anything in it, so
+   focusing the intention field fills the slot instead of inserting layout.
+   76px covers the hint line, its margin, and one 30px row of chips. A chip list
+   long enough to wrap to a second row will still grow it, which at 400px wide
+   takes about six chips. */
+.chip-slot {
+  height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .chip-hint {
@@ -312,8 +340,10 @@ a:hover {
 
 /* The stack keeps its rhythm whether or not the chip row is showing, so the
    circles do not jump when the intention field takes focus. */
+/* Small, because the reserved chip slot above already supplies most of the
+   breathing room between the field and the focus circle. */
 .stack-gap {
-  height: 40px;
+  height: 12px;
 }
 
 /* ---------- timer circles ---------- */
@@ -342,6 +372,8 @@ a:hover {
 .circle-ring {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   /* start the drain at twelve o'clock */
   transform: rotate(-90deg);
 }
@@ -371,12 +403,15 @@ a:hover {
   transition: filter 200ms var(--ease-standard);
 }
 
-/* Box, face, and font come in threes and must move together with the radius
-   and circumference in GEOMETRY (lib/tiers.js). Box minus face is the ring gap. */
+/* Fluid, so the timer is as large as the screen allows and never overflows.
+   Only --face is clamped; --box and --fs derive from it by the ratios the
+   design was drawn at, so the three can never drift apart no matter what the
+   viewport does. The ring inside is a fixed viewBox that stretches to --box,
+   so the radius and circumference in GEOMETRY stay correct at every size. */
 .circle--focus {
-  --box: 226px;
-  --face: 208px;
-  --fs: 51px;
+  --face: clamp(208px, 27vh, 300px);
+  --box: calc(var(--face) * 1.0865);
+  --fs: calc(var(--face) * 0.2452);
 }
 
 .circle--focus .circle-face {
@@ -384,17 +419,20 @@ a:hover {
 }
 
 .circle--break {
-  --box: 106px;
-  --face: 92px;
-  --fs: 25px;
+  --face: clamp(92px, 12vh, 132px);
+  --box: calc(var(--face) * 1.1522);
+  --fs: calc(var(--face) * 0.2717);
 }
 
 /* Mini timers: surface fill and a single arc, no track. There is deliberately
    no edit affordance here; editing happens only in settings. */
+/* Deliberately a larger share of the stack than the handoff's proportions gave
+   them. Quick timers get reached for as often as the Pomodoro does, and at the
+   original ratio they read as a footnote. */
 .circle--mini {
-  --box: 53px;
-  --face: 44px;
-  --fs: 14px;
+  --face: clamp(58px, 7.6vh, 84px);
+  --box: calc(var(--face) * 1.2045);
+  --fs: calc(var(--face) * 0.3182);
 }
 
 .circle--mini .circle-face {
@@ -416,25 +454,30 @@ a:hover {
   border: 0;
   background: none;
   color: var(--muted);
-  font-size: 12.5px;
-  padding: 4px;
+  font-size: 15px;
+  padding: 6px 12px;
 }
 
+/* Row gaps scale with the circles so the spacing does not stay fixed around
+   elements that grow. */
 .breaks-row {
   display: flex;
-  gap: 32px;
-  margin-top: 30px;
+  gap: clamp(32px, 4vh, 44px);
+  margin-top: clamp(30px, 3.8vh, 42px);
 }
 
 .minis-row {
   display: flex;
-  gap: 21px;
+  gap: clamp(21px, 2.6vh, 30px);
 }
 
 /* ---------- today ---------- */
 
+/* min-height reserves one label plus one dot row, so the first completed
+   session of the day does not shove the mini timers down when its dot lands. */
 .today {
-  margin-top: 38px;
+  margin-top: clamp(26px, 3.2vh, 36px);
+  min-height: 38px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -484,11 +527,11 @@ a:hover {
 }
 
 .divider {
-  width: 276px;
+  width: clamp(276px, 34vh, 360px);
   max-width: 100%;
   height: 0.5px;
   background: var(--hairline);
-  margin: 38px 0 34px;
+  margin: clamp(26px, 3.2vh, 36px) 0 clamp(26px, 3.2vh, 36px);
 }
 
 /* ---------- info popover ---------- */
@@ -1066,13 +1109,15 @@ a:hover {
   margin-bottom: 18px;
 }
 
+/* The one colored link in the app. It is the only thing on the About page
+   asking to be clicked, so it takes the brand red rather than muted gray. */
 .about-toggle {
   border: 0;
   background: none;
   padding: 0;
   font-size: 12.5px;
-  color: var(--muted);
-  border-bottom: 0.5px solid var(--hairline);
+  color: var(--brand);
+  border-bottom: 0.5px solid var(--brand);
 }
 
 .about-more {

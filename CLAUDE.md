@@ -58,11 +58,14 @@ Everything else in the handoff stands as written.
    had already done across three properties before this build.
 3. **Wordmark.** Family construction (`wm-x` / `wm-us` / `wm-pomodoro` spans
    colored by class), not the handoff's inline styles.
-4. **Brand red stays `#E24B4A`.** The parent system says product colors come
-   from the spectrum and are never invented per product, but the wordmark red
-   and the focus tier fill are deliberately one color here: the brand color *is*
-   the focus color. Registered in `DESIGN_SYSTEM.md`, the same allowance
-   XUsNotes took for its off-spectrum violet.
+4. **Brand red is off-spectrum, currently `#FF3B30`.** The parent system says
+   product colors come from the spectrum and are never invented per product, but
+   the wordmark red and the focus tier fill are deliberately one color here: the
+   brand color *is* the focus color. Registered in `DESIGN_SYSTEM.md`, the same
+   allowance XUsNotes took for its off-spectrum violet. **It lives in five files
+   and they must move together**, or the tab icon and the social card drift away
+   from the app: `app/globals.css`, `lib/chrome.js`, `app/icon.svg`,
+   `app/apple-icon.js`, `app/opengraph-image.js`.
 5. **No shadows.** The handoff allowed two (info popover, settings dialog). The
    parent system bans them outright, so both were dropped. They keep their
    hairline; the dialog keeps its scrim. `grep box-shadow` should return nothing.
@@ -172,6 +175,14 @@ throwing.
   The *tab* icon is repainted at runtime by `lib/chrome.js` in the running
   tier's color (gray `#cdcfd0` when idle) on a `<link rel="icon" data-runtime>`
   element it owns. They are supposed to differ.
+- **`GEOMETRY` in `lib/tiers.js` is in SVG viewBox units, not pixels.** The
+  circles render at a fluid size set by `clamp()` in CSS and the SVG stretches
+  to fill it. Do not put `width` or `height` attributes back on that SVG, and do
+  not expect the radius numbers to match anything you measure on screen.
+- **The main screen never reflows.** `.app` is anchored with `flex-start` rather
+  than centered, and `.chip-slot` and `.today` hold reserved space. If you add
+  anything to that column, give it a fixed slot too, or focusing the intention
+  field will start moving under the cursor again.
 - `<html>` carries `suppressHydrationWarning` because the inline theme script in
   `app/layout.js` rewrites `data-theme` before React hydrates. Removing it
   reintroduces a console warning; removing the script reintroduces a white flash
