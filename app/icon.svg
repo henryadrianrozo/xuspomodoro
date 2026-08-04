@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="XUsPomodoro">
+  <!-- The static identity: the focus circle, which is the whole interface in
+       one shape. Serves the manifest, the installed app, and social cards.
+       The tab icon is a different thing: lib/chrome.js repaints it at runtime
+       in the running tier's color, gray when idle. Keep this red in sync with
+       --brand and --focus-fill in app/globals.css. -->
+  <circle cx="32" cy="32" r="26" fill="#E24B4A"/>
+</svg>

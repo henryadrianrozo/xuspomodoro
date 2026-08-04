@@ -1,0 +1,223 @@
+/* ──────────────────────────────────────────────────────────────────
+   JOIST — Bilt Design System
+   Colors + Type tokens. Mirrors the Figma semantic token structure:
+     element/  —  passive structural (surfaces, dividers, on-surface fg)
+     action/   —  interactive (buttons, links, pressed states)
+     status/   —  semantic feedback (nominal, warning, critical)
+   ────────────────────────────────────────────────────────────────── */
+
+/* ---------- FONTS (GT America Variable) ----------
+   Single VF files cover the full weight range. Use `font-weight: 100–900`;
+   the browser interpolates via the wght axis. */
+@font-face {
+  font-family: "GT America";
+  src: url("fonts/GT-America-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT America Mono";
+  src: url("fonts/GT-America-Mono-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- PRIMITIVE COLORS (per Brand Guidelines 2026) ---------- */
+  --joist-black:        #131517;
+  --joist-white:        #fdfeff;
+  --joist-light-blue:   #a0d4ff;
+  --joist-dark-blue:    #186faa;
+  --joist-gray:         #f1f3f5;
+  --joist-light-gray:   #f6f8fa;
+  --joist-brown:        #462602;
+
+  /* Observed neutral ramp from Figma (GT America label colors & borders) */
+  --joist-neutral-0:   #fdfeff;
+  --joist-neutral-50:  #f6f8fa;
+  --joist-neutral-100: #f0f2f4;
+  --joist-neutral-200: #e2e4e6;
+  --joist-neutral-300: #cdcfd0;  /* default stroke */
+  --joist-neutral-400: #a4a6a8;
+  --joist-neutral-500: #828486;
+  --joist-neutral-600: #6a6a6a;  /* secondary text */
+  --joist-neutral-700: #494b4d;
+  --joist-neutral-800: #212223;
+  --joist-neutral-900: #0c0c0c;  /* primary text */
+  --joist-neutral-950: #020204;
+
+  /* Observed accent / status colors from Figma B2B file */
+  --joist-blue-50:   #f2f9ff;
+  --joist-blue-100:  #d7ecff;
+  --joist-blue-500:  #2a6a9f;
+  --joist-blue-700:  #186faa;
+  --joist-purple-500:#7c3edd;
+  --joist-coral-500: #e77f88;   /* status: positive brand accent */
+  --joist-red-500:   #dc1c2e;
+  --joist-amber-500: #facd08;
+  --joist-green-500: #a4c639;
+
+  /* ---------- SEMANTIC: ELEMENT (structural) ---------- */
+  --element-background-surface:       var(--joist-white);
+  --element-background-card:          var(--joist-white);
+  --element-background-subtle:        var(--joist-neutral-50);
+  --element-background-muted:         var(--joist-neutral-100);
+  --element-background-inverse:       var(--joist-black);
+
+  --element-foreground-content-on-surface: var(--joist-neutral-900);
+  --element-foreground-content-on-inverse: var(--joist-white);
+  --element-foreground-content-muted:      var(--joist-neutral-600);
+  --element-foreground-content-subtle:     var(--joist-neutral-500);
+
+  --element-stroke-default:           var(--joist-neutral-300);
+  --element-stroke-subtle:            var(--joist-neutral-200);
+  --element-stroke-strong:            var(--joist-neutral-800);
+  --element-stroke-inset:             rgba(0,0,0,0.04);
+  --element-stroke-outset:            rgba(255,255,255,0.3);
+
+  /* ---------- SEMANTIC: ACTION (interactive) ---------- */
+  --action-background-primary:        var(--joist-blue-700);   /* Dark Blue */
+  --action-background-primary-hover:  #14628f;
+  --action-background-primary-press:  #115078;
+  --action-background-secondary:      var(--joist-neutral-100);
+  --action-background-secondary-hover:var(--joist-neutral-200);
+  --action-background-tertiary:       transparent;
+  --action-background-tertiary-hover: rgba(0,0,0,0.04);
+  --action-background-inverse:        var(--joist-black);
+
+  --action-foreground-content-primary:   var(--joist-blue-700);
+  --action-foreground-content-secondary: var(--joist-neutral-600);
+  --action-foreground-content-on-primary:var(--joist-white);
+
+  /* ---------- SEMANTIC: STATUS (feedback) ---------- */
+  --status-nominal-background:  #eef8e7;
+  --status-nominal-content:     #3f6d0e;
+  --status-warning-background:  #fff6d9;
+  --status-warning-content:     #776a15;
+  --status-critical-background: #fdecee;
+  --status-critical-content:    #b3141f;
+  --status-info-background:     var(--joist-blue-50);
+  --status-info-content:        var(--joist-blue-700);
+  --status-accent-background:   #fde9eb;   /* brand coral */
+  --status-accent-content:      var(--joist-coral-500);
+
+  /* ---------- ELEVATION (internal outline + external shadow) ---------- */
+  --elevation-0: none;
+  --elevation-1: inset 0 0 0 1px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  --elevation-2: inset 0 0 0 1px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.08);
+  --elevation-3: inset 0 0 0 1px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.12);
+  --elevation-4: inset 0 0 0 1px rgba(0,0,0,0.04), 0 16px 48px rgba(0,0,0,0.16);
+  --elevation-sheet: 0 -4px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.4);
+  --elevation-rail:  0 0 0 1px rgba(0,0,0,0.04), 0 8px 32px rgba(0,0,0,0.12);
+
+  /* ---------- SPACING / LAYOUT ---------- */
+  /* theme.newTheme.space — 4pt base grid */
+  --space-0:   0;
+  --space-25:  2px;
+  --space-50:  4px;
+  --space-75:  6px;
+  --space-100: 8px;
+  --space-150: 12px;
+  --space-200: 16px;
+  --space-250: 20px;
+  --space-300: 24px;
+  --space-400: 32px;
+  --space-500: 40px;
+  --space-600: 48px;
+  --space-800: 64px;
+  --space-1000: 80px;
+  --space-1200: 96px;
+
+  /* theme.newTheme.layout — container widths & gutters */
+  --layout-gutter-sm: 16px;
+  --layout-gutter-md: 24px;
+  --layout-gutter-lg: 32px;
+  --layout-max-content: 1280px;
+  --layout-max-narrow:  720px;
+  --layout-page-padding: 32px;
+
+  /* ---------- RADII ---------- */
+  --radius-none: 0;
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+  --radius-2xl: 32px;
+  --radius-full: 999px;
+
+  /* ---------- MOTION (bezier easings) ---------- */
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --easing-decelerate: cubic-bezier(0, 0, 0, 1);
+  --easing-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-sheet: 420ms;
+
+  /* ---------- TYPE: FAMILIES ---------- */
+  --font-proportional: "GT America", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:         "GT America Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --font-extended:     "GT America Extended", "GT America", sans-serif;
+
+  /* ---------- TYPE: TOKEN CLASSES (see .joist-* below) ----------
+     Heading:   38px/48px/64px scales, weight 400/500/700
+     Display:   48–96px hero type
+     Body:      16/14/13/12px prose
+     Caption:   11–13px small blocks
+     Numeral:   tabular-num variants of proportional/mono
+  */
+}
+
+/* ---------- TYPE CLASSES (match Figma tokens) ---------- */
+/* Display */
+.joist-display-lg-standard   { font-family: var(--font-proportional); font-size: 96px; line-height: 100px; font-weight: 400; letter-spacing: -0.03em; }
+.joist-display-md-standard   { font-family: var(--font-proportional); font-size: 72px; line-height: 76px;  font-weight: 400; letter-spacing: -0.025em; }
+.joist-display-sm-standard   { font-family: var(--font-proportional); font-size: 56px; line-height: 60px;  font-weight: 400; letter-spacing: -0.02em; }
+
+/* Heading */
+.joist-heading-3xl-standard  { font-family: var(--font-proportional); font-size: 56px; line-height: 64px;  font-weight: 400; letter-spacing: -0.017em; }
+.joist-heading-3xl-minimal   { font-family: var(--font-proportional); font-size: 56px; line-height: 64px;  font-weight: 300; letter-spacing: -0.022em; }
+.joist-heading-3xl-emphasis  { font-family: var(--font-proportional); font-size: 56px; line-height: 64px;  font-weight: 500; letter-spacing: -0.01em;  }
+.joist-heading-2xl-standard  { font-family: var(--font-proportional); font-size: 40px; line-height: 48px;  font-weight: 400; letter-spacing: -0.015em; }
+.joist-heading-xl-standard   { font-family: var(--font-proportional); font-size: 32px; line-height: 40px;  font-weight: 400; letter-spacing: -0.012em; }
+.joist-heading-lg-standard   { font-family: var(--font-proportional); font-size: 26px; line-height: 32px;  font-weight: 500; letter-spacing: -0.008em; }
+.joist-heading-md-standard   { font-family: var(--font-proportional); font-size: 22px; line-height: 28px;  font-weight: 500; letter-spacing: -0.004em; }
+.joist-heading-sm-standard   { font-family: var(--font-proportional); font-size: 18px; line-height: 24px;  font-weight: 500; letter-spacing: 0; }
+
+/* Body */
+.joist-body-lg-standard      { font-family: var(--font-proportional); font-size: 16px; line-height: 24px;  font-weight: 400; letter-spacing: 0.002em; }
+.joist-body-lg-emphasis      { font-family: var(--font-proportional); font-size: 16px; line-height: 24px;  font-weight: 500; letter-spacing: 0.002em; }
+.joist-body-md-standard      { font-family: var(--font-proportional); font-size: 14px; line-height: 20px;  font-weight: 400; }
+.joist-body-md-emphasis      { font-family: var(--font-proportional); font-size: 14px; line-height: 20px;  font-weight: 500; }
+
+/* Caption */
+.joist-caption-lg-standard   { font-family: var(--font-proportional); font-size: 13px; line-height: 16px;  font-weight: 400; letter-spacing: 0.01em; }
+.joist-caption-lg-emphasis   { font-family: var(--font-proportional); font-size: 13px; line-height: 16px;  font-weight: 500; letter-spacing: 0.01em; }
+.joist-caption-sm-standard   { font-family: var(--font-proportional); font-size: 11px; line-height: 14px;  font-weight: 400; letter-spacing: 0.02em; }
+
+/* Label — for buttons, chips, form labels, small UI affordances.
+   GT America VF at medium weight; sentence case (NEVER uppercase). */
+.joist-label-xl  { font-family: var(--font-proportional); font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.005em; }
+.joist-label-lg  { font-family: var(--font-proportional); font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0; }
+.joist-label-md  { font-family: var(--font-proportional); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; }
+.joist-label-sm  { font-family: var(--font-proportional); font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0.005em; }
+.joist-label-xs  { font-family: var(--font-proportional); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; }
+
+/* Mono (code, metadata, numerals only). NEVER use mono as a UI label,
+   and NEVER uppercase headings/captions — JOIST does not use drop-caps
+   or small-caps-style labels. Sentence case only. */
+.joist-mono-caption-lg       { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 400; }
+.joist-mono-body-lg          { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 400; }
+.joist-mono-heading-lg       { font-family: var(--font-mono); font-size: 48px; line-height: 52px; font-weight: 300; letter-spacing: -0.01em; }
+
+/* Numeral — tabular lining figures for tables, totals, pricing */
+.joist-numeral-lg            { font-family: var(--font-proportional); font-size: 40px; line-height: 48px; font-weight: 400; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.01em; }
+.joist-numeral-md            { font-family: var(--font-proportional); font-size: 26px; line-height: 32px; font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
+.joist-numeral-sm            { font-family: var(--font-mono);         font-size: 14px; line-height: 20px; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* Semantic element aliases */
+.joist-h1 { @extend .joist-heading-3xl-standard; }

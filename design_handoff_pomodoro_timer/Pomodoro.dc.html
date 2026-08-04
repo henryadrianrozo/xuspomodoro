@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/joist-design-system-03d15186-cad1-4166-b71c-dbe573da07d3/colors_and_type.css">
+<script src="_ds/joist-design-system-03d15186-cad1-4166-b71c-dbe573da07d3/_ds_bundle.js"></script>
+<style>
+:root{
+  --bg:#fdfeff; --surface:#f6f8fa; --hairline:#e2e4e6; --ink:#0c0c0c; --muted:#6a6a6a; --subtle:#a4a6a8;
+  --icon-filter:none;
+  --focus-fill:#E24B4A; --focus-ink:#FCEBEB; --focus-track:#F2CFCE;
+  --short-fill:#97C459; --short-ink:#173404; --short-track:#DDEBC7;
+  --long-fill:#AFA9EC;  --long-ink:#26215C;  --long-track:#E3E1F8;
+}
+[data-theme="dark"]{
+  --bg:#0c0c0c; --surface:#1a1c1e; --hairline:#2b2d2f; --ink:#f6f8fa; --muted:#a4a6a8; --subtle:#6a6a6a;
+  --icon-filter:invert(1);
+  --focus-track:#4d2726; --short-track:#39481f; --long-track:#3b3760;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink)}
+body{font-family:"Helvetica Neue","GT America",Inter,system-ui,-apple-system,sans-serif;font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+input,button,select,textarea{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button{cursor:pointer}
+a{color:var(--ink);text-decoration:none;border-bottom:0.5px solid var(--hairline)}
+a:hover{border-bottom-color:var(--muted)}
+::placeholder{color:var(--subtle)}
+@keyframes rbdrift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+[data-rainbow]{animation:rbdrift 40s linear infinite}
+@media (prefers-reduced-motion: reduce){[data-rainbow]{animation:none}}
+</style>
+</helmet>
+
+<div data-rainbow style="position:fixed;top:0;left:0;right:0;height:2px;z-index:100;background:linear-gradient(90deg,#E24B4A,#E8A33F,#97C459,#3FB79C,#186faa,#8F87E8,#E77F88,#E24B4A);background-size:300% 100%"></div>
+
+<sc-if value="{{ isMain }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 24px 64px;gap:0">
+
+  <div style="position:fixed;top:18px;left:20px;z-index:40;display:flex;align-items:center;gap:6px">
+    <button onClick="{{ toggleSidebar }}" aria-label="Toggle sidebar" title="History" style="border:0;background:none;padding:8px;display:flex;color:var(--subtle)">
+      <svg width="19" height="19" viewBox="0 0 19.5 19.5" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M 16.5 0 C 18.157 0 19.5 1.343 19.5 3 L 19.5 16.5 C 19.5 18.157 18.157 19.5 16.5 19.5 L 3 19.5 C 1.343 19.5 0 18.157 0 16.5 L 0 3 C 0 1.343 1.343 0 3 0 L 16.5 0 Z M 3 1.5 C 2.172 1.5 1.5 2.172 1.5 3 L 1.5 16.5 C 1.5 17.328 2.172 18 3 18 L 6.29 18 L 6.29 1.5 L 3 1.5 Z M 7.79 18 L 16.5 18 C 17.328 18 18 17.328 18 16.5 L 18 3 C 18 2.172 17.328 1.5 16.5 1.5 L 7.79 1.5 L 7.79 18 Z"></path></svg>
+    </button>
+    <div style="font-family:'Helvetica Neue','GT America',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:-0.01em;white-space:nowrap"><span style="color:#E24B4A">X</span><span style="color:var(--ink)">Us</span><span style="color:#E24B4A"> Pomodoro</span></div>
+  </div>
+  <div style="position:fixed;top:18px;right:20px;z-index:71">
+    <div style="display:flex;align-items:center;gap:2px">
+      <div onMouseEnter="{{ openInfo }}" onMouseLeave="{{ closeInfo }}" style="position:relative;display:flex">
+        <button onClick="{{ toggleInfo }}" aria-label="About this app and shortcuts" style="border:0;background:none;padding:8px;display:flex;color:var(--subtle)">
+          <svg width="19" height="19" viewBox="0 0 21 21" fill="currentColor" aria-hidden="true"><path d="M 11.25 16.136 L 9.75 16.136 L 9.75 9.433 L 11.25 9.433 L 11.25 16.136 Z"></path><path d="M 10.5 4.956 C 11.121 4.956 11.625 5.46 11.625 6.081 C 11.625 6.702 11.121 7.206 10.5 7.206 C 9.879 7.206 9.375 6.702 9.375 6.081 C 9.375 5.46 9.879 4.956 10.5 4.956 Z"></path><path fill-rule="evenodd" d="M 10.5 0 C 16.299 0 21 4.701 21 10.5 C 21 16.299 16.299 21 10.5 21 C 4.701 21 0 16.299 0 10.5 C 0 4.701 4.701 0 10.5 0 Z M 10.5 1.5 C 5.529 1.5 1.5 5.529 1.5 10.5 C 1.5 15.471 5.529 19.5 10.5 19.5 C 15.471 19.5 19.5 15.471 19.5 10.5 C 19.5 5.529 15.471 1.5 10.5 1.5 Z"></path></svg>
+        </button>
+        <sc-if value="{{ info }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:100%;right:-8px;padding-top:6px;width:268px">
+            <div style="background:var(--bg);border:0.5px solid var(--hairline);border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+              <div style="font-size:12.5px;line-height:1.6;color:var(--muted)">A Pomodoro and quick timer that keeps everything in this browser.</div>
+              <div style="height:0.5px;background:var(--hairline);margin:14px 0"></div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+                <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--muted)">Start / pause</span><span>Space</span></div>
+                <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--muted)">Reset when paused</span><span>Escape</span></div>
+                <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--muted)">Start focus from the field</span><span>Enter</span></div>
+              </div>
+              <div style="height:0.5px;background:var(--hairline);margin:14px 0"></div>
+              <button onClick="{{ goAbout }}" style="border:0;background:none;padding:0;font-size:12px;border-bottom:0.5px solid var(--hairline)">About</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+      <button onClick="{{ cycleTheme }}" aria-label="Toggle theme" title="Theme" style="border:0;background:none;padding:8px;display:flex;color:var(--subtle)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M 20.2 15 A 9.2 9.2 0 1 1 9 3.8 A 7.5 7.5 0 0 0 20.2 15 Z"></path></svg>
+      </button>
+      <button onClick="{{ openSettings }}" aria-label="Settings" title="Settings" style="border:0;background:none;padding:8px;display:flex;color:var(--subtle)">
+        <svg width="19" height="19" viewBox="0 0 20.488 20.487" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M 10.244 5.775 C 12.711 5.776 14.712 7.776 14.712 10.243 C 14.712 12.71 12.711 14.711 10.244 14.711 C 7.777 14.711 5.776 12.71 5.776 10.243 C 5.777 7.776 7.777 5.776 10.244 5.775 Z M 10.244 7.275 C 8.605 7.276 7.277 8.604 7.276 10.243 C 7.276 11.882 8.605 13.211 10.244 13.211 C 11.883 13.211 13.212 11.882 13.212 10.243 C 13.212 8.604 11.883 7.276 10.244 7.275 Z"></path><path fill-rule="evenodd" d="M 12.951 0.098 C 13.844 0.335 14.702 0.689 15.502 1.152 L 15.83 1.342 L 16.133 4.042 C 16.239 4.143 16.342 4.246 16.443 4.353 L 18.769 4.614 L 19.144 4.657 L 19.333 4.983 C 19.797 5.783 20.153 6.641 20.391 7.534 L 20.488 7.899 L 18.791 10.021 C 18.795 10.168 18.795 10.315 18.791 10.462 L 20.486 12.585 L 20.391 12.95 C 20.155 13.843 19.801 14.701 19.34 15.501 L 19.151 15.829 L 18.774 15.872 L 16.448 16.133 C 16.347 16.239 16.244 16.342 16.138 16.443 L 15.835 19.143 L 15.508 19.332 C 14.708 19.796 13.851 20.152 12.957 20.39 L 12.592 20.487 L 10.468 18.79 C 10.321 18.794 10.174 18.794 10.027 18.79 L 7.905 20.485 L 7.541 20.39 C 6.648 20.154 5.789 19.801 4.989 19.34 L 4.66 19.15 L 4.618 18.773 L 4.356 16.448 C 4.249 16.347 4.146 16.242 4.044 16.135 L 1.717 15.863 L 1.344 15.819 L 1.155 15.495 C 0.691 14.696 0.335 13.838 0.098 12.944 L 0 12.579 L 1.696 10.456 C 1.693 10.309 1.693 10.162 1.696 10.016 L 0.001 7.893 L 0.099 7.527 C 0.336 6.634 0.69 5.776 1.153 4.977 L 1.343 4.649 L 1.719 4.606 L 4.044 4.345 C 4.145 4.239 4.248 4.135 4.354 4.034 L 4.616 1.711 L 4.658 1.334 L 4.987 1.146 C 5.786 0.685 6.642 0.331 7.534 0.096 L 7.899 0 L 10.021 1.695 C 10.168 1.692 10.315 1.692 10.462 1.695 L 12.586 0 L 12.951 0.098 Z M 7.561 1.649 C 7.044 1.809 6.543 2.015 6.063 2.266 L 5.782 4.767 L 5.567 4.957 C 5.356 5.145 5.155 5.346 4.967 5.558 L 4.775 5.773 L 2.272 6.054 C 2.02 6.534 1.812 7.037 1.651 7.555 L 3.044 9.298 L 3.224 9.523 L 3.206 9.811 C 3.189 10.094 3.189 10.378 3.206 10.661 L 3.224 10.949 L 3.043 11.174 L 1.65 12.915 C 1.812 13.434 2.021 13.937 2.274 14.418 L 4.778 14.712 L 4.969 14.926 C 5.063 15.032 5.16 15.134 5.26 15.234 L 5.569 15.526 L 5.784 15.717 L 6.065 18.218 C 6.546 18.469 7.048 18.675 7.566 18.835 L 9.311 17.444 L 9.535 17.265 L 9.822 17.281 C 10.106 17.298 10.39 17.298 10.674 17.281 L 10.961 17.265 L 12.928 18.836 C 13.446 18.675 13.948 18.467 14.429 18.214 L 14.711 15.712 L 14.926 15.521 C 15.138 15.333 15.338 15.133 15.526 14.921 L 15.718 14.705 L 18.219 14.424 C 18.47 13.943 18.676 13.441 18.836 12.923 L 17.444 11.181 L 17.265 10.955 L 17.282 10.668 C 17.299 10.385 17.299 10.101 17.282 9.817 L 17.265 9.53 L 17.445 9.305 L 18.837 7.563 C 18.676 7.044 18.468 6.542 18.215 6.062 L 15.713 5.781 L 15.521 5.565 C 15.333 5.354 15.133 5.153 14.921 4.965 L 14.706 4.774 L 14.424 2.271 C 13.943 2.019 13.44 1.811 12.922 1.65 L 10.955 3.222 L 10.668 3.205 C 10.385 3.188 10.1 3.188 9.816 3.205 L 9.529 3.222 L 7.561 1.649 Z"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <input value="{{ intention }}" onChange="{{ onIntention }}" onFocus="{{ openChipRow }}" onBlur="{{ closeChipRow }}" onKeyDown="{{ onIntentionKey }}" placeholder="What are you working on?" aria-label="Intention for this session" style="width:320px;height:38px;border-radius:999px;border:0.5px solid var(--hairline);background:var(--bg);padding:0 16px;font-size:13.5px;outline:none;text-align:center" />
+
+  <sc-if value="{{ chipRowOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="font-size:10.5px;color:var(--subtle);margin-top:12px;text-align:center;max-width:300px;line-height:1.5">Add a chip if you'd like to track this in your history long-term</div>
+    <div style="width:360px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px">
+      <sc-for list="{{ chipRow }}" as="c" hint-placeholder-count="3">
+        <div style="{{ c.vars }}"><button onMouseDown="{{ c.onPick }}" style="height:26px;padding:0 11px;border-radius:999px;font-size:11.5px;border:0.5px solid var(--chip-bd);background:var(--chip-bg);color:var(--chip-fg);white-space:nowrap">{{ c.name }}</button></div>
+      </sc-for>
+      <sc-if value="{{ newChipOpen }}" hint-placeholder-val="{{ false }}">
+        <input value="{{ newChip }}" onChange="{{ onNewChip }}" onKeyDown="{{ onNewChipKey }}" onBlur="{{ cancelNewChip }}" placeholder="Name" aria-label="New chip name" style="height:26px;width:96px;border-radius:999px;border:0.5px solid var(--hairline);background:var(--bg);padding:0 11px;font-size:11.5px;outline:none" />
+      </sc-if>
+      <sc-if value="{{ newChipClosed }}" hint-placeholder-val="{{ true }}">
+        <button onMouseDown="{{ startNewChip }}" aria-label="New chip" style="height:26px;width:26px;border-radius:999px;border:0.5px solid var(--hairline);background:none;color:var(--subtle);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center">+</button>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <div style="height:36px"></div>
+
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center">
+    <div style="{{ focusT.vars }}">
+      <button onClick="{{ focusT.onPress }}" aria-label="{{ focusT.aria }}" style="width:196px;height:196px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;position:relative;opacity:var(--dim,1);transition:opacity 200ms cubic-bezier(0.2,0,0,1)">
+        <svg width="196" height="196" viewBox="0 0 196 196" style="position:absolute;inset:0;transform:rotate(-90deg)" aria-hidden="true">
+          <circle cx="98" cy="98" r="95" fill="none" stroke="var(--track)" stroke-width="2.5"></circle>
+          <circle cx="98" cy="98" r="95" fill="none" stroke="var(--fill)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="596.9" style="stroke-dashoffset:var(--ro,596.9);transition:stroke-dashoffset 250ms linear"></circle>
+        </svg>
+        <span style="width:180px;height:180px;border-radius:999px;background:var(--fill);color:var(--ink-on);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:400;letter-spacing:-0.02em;filter:var(--sat,none);transition:filter 200ms">{{ focusT.text }}</span>
+      </button>
+      <sc-if value="{{ focusT.paused }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:0;right:0;top:196px;display:flex;justify-content:center">
+          <button onClick="{{ onReset }}" style="border:0;background:none;color:var(--muted);font-size:11.5px;padding:4px">Reset</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:28px;margin-top:26px">
+    <sc-for list="{{ breaks }}" as="b" hint-placeholder-count="2">
+      <div style="{{ b.vars }}">
+        <button onClick="{{ b.onPress }}" aria-label="{{ b.aria }}" style="width:92px;height:92px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;position:relative;opacity:var(--dim,1);transition:opacity 200ms cubic-bezier(0.2,0,0,1)">
+          <svg width="92" height="92" viewBox="0 0 92 92" style="position:absolute;inset:0;transform:rotate(-90deg)" aria-hidden="true">
+            <circle cx="46" cy="46" r="44.5" fill="none" stroke="var(--track)" stroke-width="2"></circle>
+            <circle cx="46" cy="46" r="44.5" fill="none" stroke="var(--fill)" stroke-width="2" stroke-linecap="round" stroke-dasharray="279.6" style="stroke-dashoffset:var(--ro,279.6);transition:stroke-dashoffset 250ms linear"></circle>
+          </svg>
+          <span style="width:80px;height:80px;border-radius:999px;background:var(--fill);color:var(--ink-on);display:flex;align-items:center;justify-content:center;font-size:22px;filter:var(--sat,none);transition:filter 200ms">{{ b.text }}</span>
+        </button>
+        <sc-if value="{{ b.paused }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:0;right:0;top:92px;display:flex;justify-content:center">
+            <button onClick="{{ onReset }}" style="border:0;background:none;color:var(--muted);font-size:11.5px;padding:4px">Reset</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px">
+    <div style="font-size:11.5px;color:var(--muted);letter-spacing:0.01em">{{ todayLabel }}</div>
+    <div style="width:111px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5">
+        <span style="{{ d.vars }}">
+          <span onMouseEnter="{{ d.enter }}" onMouseLeave="{{ d.leave }}" role="img" aria-label="{{ d.aria }}" style="position:relative;width:9px;height:9px;border-radius:999px;background:var(--dot);display:block">
+            <span style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:var(--tip,none);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:10.5px;line-height:1.5;padding:5px 8px;border-radius:6px;z-index:20;text-align:center">{{ d.tip }}</span>
+          </span>
+        </span>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="width:240px;height:0.5px;background:var(--hairline);margin:34px 0 30px"></div>
+
+  <div style="display:flex;gap:18px">
+    <sc-for list="{{ minis }}" as="m" hint-placeholder-count="3">
+      <div style="{{ m.vars }}">
+        <button onClick="{{ m.onPress }}" aria-label="{{ m.aria }}" style="width:46px;height:46px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;position:relative;opacity:var(--dim,1);transition:opacity 200ms cubic-bezier(0.2,0,0,1)">
+          <svg width="46" height="46" viewBox="0 0 46 46" style="position:absolute;inset:0;transform:rotate(-90deg)" aria-hidden="true">
+            <circle cx="23" cy="23" r="21.5" fill="none" stroke="var(--fill)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="135.1" style="stroke-dashoffset:var(--ro,135.1);transition:stroke-dashoffset 250ms linear"></circle>
+          </svg>
+          <span style="width:38px;height:38px;border-radius:999px;background:var(--surface);border:0.5px solid var(--hairline);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:12px;filter:var(--sat,none)">{{ m.text }}</span>
+        </button>
+      </div>
+    </sc-for>
+  </div>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ sidebar }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ toggleSidebar }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.28);z-index:80"></div>
+  <div style="position:fixed;top:0;left:0;bottom:0;width:340px;z-index:81;background:var(--bg);border-right:0.5px solid var(--hairline);display:flex;flex-direction:column">
+    <div style="flex:1;overflow-y:auto;padding:26px 22px 8px">
+
+      <div style="font-size:11px;color:var(--subtle);margin-bottom:12px">This week</div>
+      <div style="display:flex;gap:22px;margin-bottom:30px">
+        <div><div style="font-size:19px">{{ week.total }}</div><div style="font-size:10.5px;color:var(--muted);margin-top:3px">Focus time</div></div>
+        <div><div style="font-size:19px">{{ week.count }}</div><div style="font-size:10.5px;color:var(--muted);margin-top:3px">Sessions</div></div>
+        <div><div style="font-size:19px">{{ week.avg }}</div><div style="font-size:10.5px;color:var(--muted);margin-top:3px">Daily average</div></div>
+      </div>
+
+      <div style="font-size:11px;color:var(--subtle);margin-bottom:12px">By focus</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:30px">
+        <sc-for list="{{ chipStats }}" as="s" hint-placeholder-count="3">
+          <div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px">
+              <sc-if value="{{ s.editing }}" hint-placeholder-val="{{ false }}">
+                <input value="{{ s.draft }}" onChange="{{ s.onDraft }}" onKeyDown="{{ s.onDraftKey }}" onBlur="{{ s.onCommit }}" aria-label="Rename chip" style="flex:1;height:24px;border:0.5px solid var(--hairline);border-radius:6px;background:var(--bg);padding:0 8px;font-size:12.5px;outline:none" />
+              </sc-if>
+              <sc-if value="{{ s.notEditing }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ s.onEdit }}" style="border:0;background:none;padding:0;font-size:12.5px;text-align:left">{{ s.name }}</button>
+              </sc-if>
+              <div style="font-size:11px;color:var(--muted);white-space:nowrap">{{ s.meta }}</div>
+            </div>
+            <div style="height:3px;border-radius:999px;background:var(--surface);overflow:hidden">
+              <div style="{{ s.barVars }}"><div style="height:3px;border-radius:999px;background:var(--muted);width:var(--w,0%)"></div></div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:6px">
+              <button onClick="{{ s.onMerge }}" style="border:0;background:none;padding:0;font-size:10.5px;color:var(--subtle)">Merge</button>
+              <button onClick="{{ s.onDelete }}" style="border:0;background:none;padding:0;font-size:10.5px;color:var(--subtle)">Delete</button>
+            </div>
+            <sc-if value="{{ s.merging }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                <span style="font-size:10.5px;color:var(--subtle)">Merge into</span>
+                <sc-for list="{{ s.targets }}" as="t" hint-placeholder-count="2">
+                  <button onClick="{{ t.onPick }}" style="height:24px;padding:0 10px;border-radius:999px;border:0.5px solid var(--hairline);background:none;font-size:10.5px">{{ t.name }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noChips }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px;color:var(--subtle)">No chips yet</div>
+        </sc-if>
+      </div>
+
+      <div style="font-size:11px;color:var(--subtle);margin-bottom:12px">History</div>
+      <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:12px">
+        <sc-for list="{{ days }}" as="d" hint-placeholder-count="4">
+          <div style="border-bottom:0.5px solid var(--hairline);padding:10px 0">
+            <button onClick="{{ d.onToggle }}" style="width:100%;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <span style="font-size:12.5px">{{ d.date }}</span>
+              <span style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:130px">
+                <sc-for list="{{ d.dots }}" as="dd" hint-placeholder-count="4">
+                  <span style="{{ dd.vars }}"><span style="width:6px;height:6px;border-radius:999px;background:var(--dot);display:block"></span></span>
+                </sc-for>
+              </span>
+              <span style="font-size:11px;color:var(--muted);white-space:nowrap">{{ d.total }}</span>
+            </button>
+            <sc-if value="{{ d.open }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-left:2px">
+                <sc-for list="{{ d.items }}" as="it" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:baseline;gap:8px">
+                    <span style="{{ it.vars }}"><span style="width:6px;height:6px;border-radius:999px;background:var(--dot);display:block;margin-top:5px"></span></span>
+                    <span style="flex:1;font-size:12px;line-height:1.5">{{ it.label }}<span style="color:var(--subtle)"> {{ it.chip }}</span></span>
+                    <span style="font-size:11px;color:var(--muted);white-space:nowrap">{{ it.right }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noSessions }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px;color:var(--subtle)">No sessions yet</div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="border-top:0.5px solid var(--hairline);padding:16px 22px 20px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:10px">
+        <button onClick="{{ exportJSON }}" style="height:32px;padding:0 14px;border-radius:999px;border:0.5px solid var(--hairline);background:none;font-size:12px">Export JSON</button>
+        <button onClick="{{ exportCSV }}" style="height:32px;padding:0 14px;border-radius:999px;border:0.5px solid var(--hairline);background:none;font-size:12px">Export CSV</button>
+      </div>
+      <div style="font-size:10.5px;color:var(--subtle);line-height:1.5">Data stays in this browser. Clearing browser data clears the app.</div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeSettings }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.28);z-index:90"></div>
+  <div role="dialog" aria-label="Settings" style="position:fixed;z-index:91;top:50%;left:50%;transform:translate(-50%,-50%);width:440px;max-height:86vh;overflow-y:auto;background:var(--bg);border:0.5px solid var(--hairline);border-radius:18px;padding:24px 26px 26px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+      <div style="font-size:14px">Settings</div>
+      <button onClick="{{ closeSettings }}" aria-label="Close settings" style="border:0;background:none;padding:4px;margin:-4px;display:flex;color:var(--subtle)">
+        <svg width="14" height="14" viewBox="0 0 15.92 15.92" fill="currentColor" aria-hidden="true"><path d="M 15.92 1.061 L 9.021 7.96 L 15.92 14.859 L 14.859 15.92 L 7.96 9.021 L 1.061 15.92 L 0 14.859 L 6.899 7.96 L 0 1.061 L 1.061 0 L 7.96 6.899 L 14.859 0 L 15.92 1.061 Z"></path></svg>
+      </button>
+    </div>
+
+    <div style="font-size:11px;color:var(--subtle);margin-bottom:12px">Durations</div>
+    <div style="display:flex;gap:12px;margin-bottom:26px">
+      <label style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--muted)">Focus
+        <input type="number" min="1" max="180" value="{{ sFocus }}" onChange="{{ onFocusDur }}" style="height:34px;border:0.5px solid var(--hairline);border-radius:8px;background:var(--bg);padding:0 10px;font-size:13px;outline:none" />
+      </label>
+      <label style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--muted)">Short break
+        <input type="number" min="1" max="60" value="{{ sShort }}" onChange="{{ onShortDur }}" style="height:34px;border:0.5px solid var(--hairline);border-radius:8px;background:var(--bg);padding:0 10px;font-size:13px;outline:none" />
+      </label>
+      <label style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--muted)">Long break
+        <input type="number" min="1" max="90" value="{{ sLong }}" onChange="{{ onLongDur }}" style="height:34px;border:0.5px solid var(--hairline);border-radius:8px;background:var(--bg);padding:0 10px;font-size:13px;outline:none" />
+      </label>
+    </div>
+
+    <div style="font-size:11px;color:var(--subtle);margin-bottom:12px">Mini timers</div>
+    <div style="display:flex;gap:12px;margin-bottom:26px">
+      <sc-for list="{{ miniSettings }}" as="m" hint-placeholder-count="3">
+        <input type="number" min="1" max="180" value="{{ m.v }}" onChange="{{ m.onNum }}" aria-label="Mini timer minutes" style="flex:1;height:34px;border:0.5px solid var(--hairline);border-radius:8px;background:var(--bg);padding:0 10px;font-size:13px;outline:none" />
+      </sc-for>
+    </div>
+
+    <div style="font-size:11px;color:var(--subtle);margin-bottom:12px">Alerts</div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:26px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:12.5px">Sound</span>
+        <div style="{{ soundVars }}"><button onClick="{{ toggleSound }}" role="switch" aria-checked="{{ sound }}" aria-label="Sound" style="width:38px;height:22px;border-radius:999px;border:0.5px solid var(--hairline);background:var(--sw-bg);padding:2px;display:flex;justify-content:var(--sw-just)"><span style="width:16px;height:16px;border-radius:999px;background:var(--sw-dot);display:block"></span></button></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ soundKinds }}" as="k" hint-placeholder-count="3">
+          <div style="{{ k.vars }}"><button onClick="{{ k.onPick }}" style="height:28px;padding:0 13px;border-radius:999px;border:0.5px solid var(--chip-bd);background:var(--chip-bg);color:var(--chip-fg);font-size:11.5px">{{ k.name }}</button></div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:12.5px">Notifications</span>
+        <div style="{{ notifyVars }}"><button onClick="{{ toggleNotify }}" role="switch" aria-checked="{{ notify }}" aria-label="Notifications" style="width:38px;height:22px;border-radius:999px;border:0.5px solid var(--hairline);background:var(--sw-bg);padding:2px;display:flex;justify-content:var(--sw-just)"><span style="width:16px;height:16px;border-radius:999px;background:var(--sw-dot);display:block"></span></button></div>
+      </div>
+      <sc-if value="{{ notifyDenied }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:10.5px;color:var(--muted);line-height:1.5">This browser is blocking notifications. Allow them for this site in browser settings to turn them back on.</div>
+      </sc-if>
+    </div>
+
+    <div style="font-size:11px;color:var(--subtle);margin-bottom:12px">Display</div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:26px">
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ themes }}" as="t" hint-placeholder-count="3">
+          <div style="{{ t.vars }}"><button onClick="{{ t.onPick }}" style="height:28px;padding:0 13px;border-radius:999px;border:0.5px solid var(--chip-bd);background:var(--chip-bg);color:var(--chip-fg);font-size:11.5px">{{ t.name }}</button></div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:12.5px">Browser tab countdown</span>
+        <div style="{{ titleVars }}"><button onClick="{{ toggleTabTitle }}" role="switch" aria-checked="{{ tabTitle }}" aria-label="Tab title countdown" style="width:38px;height:22px;border-radius:999px;border:0.5px solid var(--hairline);background:var(--sw-bg);padding:2px;display:flex;justify-content:var(--sw-just)"><span style="width:16px;height:16px;border-radius:999px;background:var(--sw-dot);display:block"></span></button></div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;color:var(--subtle);margin-bottom:12px">Data</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <button onClick="{{ exportJSON }}" style="height:32px;padding:0 14px;border-radius:999px;border:0.5px solid var(--hairline);background:none;font-size:12px">Export JSON</button>
+      <button onClick="{{ exportCSV }}" style="height:32px;padding:0 14px;border-radius:999px;border:0.5px solid var(--hairline);background:none;font-size:12px">Export CSV</button>
+      <label style="height:32px;padding:0 14px;border-radius:999px;border:0.5px solid var(--hairline);font-size:12px;display:flex;align-items:center;cursor:pointer">Import
+        <input type="file" accept="application/json" onChange="{{ onImport }}" style="display:none" />
+      </label>
+    </div>
+    <div style="font-size:10.5px;color:var(--subtle);line-height:1.5;margin-bottom:14px">Everything is stored in this browser only.</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input value="{{ clearText }}" onChange="{{ onClearText }}" placeholder="Type delete to clear all data" aria-label="Type delete to confirm" style="flex:1;height:32px;border:0.5px solid var(--hairline);border-radius:999px;background:var(--bg);padding:0 12px;font-size:12px;outline:none" />
+      <div style="{{ clearVars }}"><button onClick="{{ clearAll }}" disabled="{{ clearDisabled }}" style="height:32px;padding:0 14px;border-radius:999px;border:0.5px solid var(--clear-bd);background:none;color:var(--clear-fg);font-size:12px;opacity:var(--clear-op,0.4)">Clear all</button></div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:100vh;padding:64px 24px 96px;display:flex;justify-content:center">
+    <div style="width:100%;max-width:600px">
+      <button onClick="{{ goMain }}" aria-label="Back" style="border:0;background:none;padding:0;font-size:12.5px;color:var(--muted);margin-bottom:44px">← Back</button>
+      <h1 style="font-size:32px;font-weight:400;letter-spacing:-0.02em;margin:0 0 44px">About</h1>
+
+      <div style="font-size:19px;font-weight:500;color:var(--ink);margin-bottom:16px">Pomodoro Technique</div>
+      <div style="font-size:15px;line-height:1.7">
+        <p style="margin:0 0 14px">Work in one focused stretch, then take a real break. The standard rhythm is 25 minutes of focus, a 5 minute break, and a longer 15 minute break after four sessions.</p>
+        <p style="margin:0 0 18px">A fixed end makes starting easier, and the break is what keeps attention sharp across a full day.</p>
+      </div>
+      <button onClick="{{ toggleLearn }}" style="border:0;background:none;padding:0;font-size:12.5px;color:var(--muted);border-bottom:0.5px solid var(--hairline)">{{ learnLabel }}</button>
+      <sc-if value="{{ learnOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:14px;line-height:1.7;color:var(--muted);margin-top:18px;padding-left:16px;border-left:0.5px solid var(--hairline)">
+          <p style="margin:0 0 14px">Francesco Cirillo named the technique in the late 1980s, after the tomato-shaped kitchen timer he used as a student.</p>
+          <p style="margin:0 0 14px">Two things do the work. Committing to 25 minutes is easier than committing to a task of unknown length, which is why timeboxing cuts procrastination. And attention measurably degrades over long uninterrupted stretches, while short deliberate pauses restore it. Breaks away from a screen restore more than breaks spent scrolling.</p>
+          <p style="margin:0">The rhythm is a starting point. Some work does better at 50 minutes, some days only support 15. What holds is the structure: one task, a defined end, a real break.</p>
+        </div>
+      </sc-if>
+
+      <div style="height:0.5px;background:var(--hairline);margin:40px 0"></div>
+
+      <div style="font-size:19px;font-weight:500;color:var(--ink);margin-bottom:16px">How this app works</div>
+      <div style="font-size:15px;line-height:1.7">
+        <p style="margin:0 0 14px">One focus timer, two breaks, and three quick timers. Breaks don't start on their own. Completions are tallied in dots.</p>
+        <p style="margin:0 0 14px">Name what you're working on before you start and it lands in your history for that session. Add a chip to group many different sessions into one long-term total. Quick timers keep no record. Resets leave none either.</p>
+        <p style="margin:0">Everything is stored in this browser. No account, no tracking, completely private. Clearing your browser data clears the app, so export from the sidebar if you'd like to keep your records.</p>
+      </div>
+
+      <div style="height:0.5px;background:var(--hairline);margin:40px 0"></div>
+
+      <div style="font-size:19px;font-weight:500;color:var(--ink);margin-bottom:16px">Who we are</div>
+      <div style="font-size:15px;line-height:1.7">
+        <p style="margin:0">We are <span style="font-weight:500"><span style="color:#E24B4A">X</span>Us All</span>, a company that believes in technology as a tool for connection, progress, and people. We make accessible, useful tools for us all.</p>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;}}">
+const K = 'pomodoro.v2';
+const DEF = {
+  focus: 25, short: 5, long: 15,
+  minis: [{ v: 3 }, { v: 10 }, { v: 30 }],
+  sound: true, soundKind: 'soft', notify: true, theme: 'light', tabTitle: true
+};
+const TIER = {
+  focus: { label: 'Focus', fill: '--focus-fill', ink: '--focus-ink', track: '--focus-track' },
+  short: { label: 'Short break', fill: '--short-fill', ink: '--short-ink', track: '--short-track' },
+  long: { label: 'Long break', fill: '--long-fill', ink: '--long-ink', track: '--long-track' }
+};
+const DAYMS = 86400000;
+
+function uid() { return Math.random().toString(36).slice(2, 9); }
+function startOfDay(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function fmtDur(min) {
+  const m = Math.round(min); const h = Math.floor(m / 60); const r = m % 60;
+  return h ? (r ? h + 'h ' + r + 'm' : h + 'h') : r + 'm';
+}
+function clock(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function timeOf(ts) {
+  return new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+}
+function dateLabel(ts) {
+  const t = startOfDay(Date.now());
+  if (ts === t) return 'Today';
+  if (ts === t - DAYMS) return 'Yesterday';
+  return new Date(ts).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+}
+
+function seed() {
+  const chipNames = ['Reading', 'Coding', 'Homework'];
+  const chips = chipNames.map((n, i) => ({ id: uid(), name: n, used: Date.now() - i * 3600000 }));
+  const intents = [
+    'Chapter 4 of the systems book', 'Refactor the auth flow', 'Problem set 3',
+    'Reading group notes', 'Fix the export bug', 'Essay outline', 'Paper on attention'
+  ];
+  const sessions = [];
+  for (let d = 6; d >= 0; d--) {
+    const base = startOfDay(Date.now()) - d * DAYMS + 9 * 3600000;
+    const n = d === 0 ? 5 : 2 + ((d * 3) % 4);
+    for (let i = 0; i < n; i++) {
+      const ts = base + i * 2100000 + 1500000;
+      if (ts > Date.now()) break;
+      sessions.push({ id: uid(), ts, type: 'focus', minutes: 25, intention: intents[(d + i) % intents.length], chip: (d + i) % 3 === 2 ? null : chips[(d + i) % chips.length].name });
+      if (i < n - 1) sessions.push({ id: uid(), ts: ts + 300000, type: i === 3 ? 'long' : 'short', minutes: i === 3 ? 15 : 5, intention: '', chip: null });
+    }
+  }
+  sessions.sort((a, b) => a.ts - b.ts);
+  return { chips, sessions };
+}
+
+class Component extends DCLogic {
+  state = {
+    now: Date.now(), intention: '', chip: null, chipRow: false, newChip: null,
+    active: null, sessions: [], chips: [], settings: DEF,
+    view: 'main', sidebar: false, settingsOpen: false, info: false,
+    hoverDot: null, openDay: null, clearText: '', editChip: null, editDraft: '', mergeChip: null,
+    notifyDenied: false, sysDark: false, learnOpen: false
+  };
+
+  componentDidMount() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) { saved = null; }
+    if (!saved) {
+      const s = seed();
+      saved = { settings: DEF, sessions: s.sessions, chips: s.chips, active: null };
+    }
+    const settings = Object.assign({}, DEF, saved.settings || {});
+    settings.minis = (saved.settings && saved.settings.minis) || DEF.minis;
+    let active = saved.active || null;
+    const patch = { settings, sessions: saved.sessions || [], chips: saved.chips || [], active: null };
+    if (active) {
+      if (active.paused) patch.active = active;
+      else if (active.end > Date.now()) patch.active = active;
+      else { patch.sessions = this.record(patch.sessions, active); }
+    }
+    this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+    this.onMQ = () => { this.setState({ sysDark: this.mq.matches }, this.applyTheme); };
+    this.mq.addEventListener('change', this.onMQ);
+    if (typeof Notification !== 'undefined' && Notification.permission === 'denied') patch.notifyDenied = true;
+    patch.sysDark = this.mq.matches;
+    this.setState(patch, () => { this.applyTheme(); this.chrome(); });
+    this.timer = setInterval(() => {
+      if (!this.state.active) return;
+      const a = this.state.active;
+      if (!a.paused && a.end - Date.now() <= 0) this.complete();
+      else this.setState({ now: Date.now() }, () => this.chrome());
+    }, 250);
+    this.onKey = (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') {
+        if (e.key === 'Escape') e.target.blur();
+        return;
+      }
+      if (e.code === 'Space') { e.preventDefault(); this.press(this.state.active ? this.state.active.kind : 'focus'); }
+      if (e.key === 'Escape') {
+        if (this.state.settingsOpen) this.setState({ settingsOpen: false });
+        else if (this.state.sidebar) this.setState({ sidebar: false });
+        else if (this.state.active && this.state.active.paused) this.reset();
+      }
+    };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    window.removeEventListener('keydown', this.onKey);
+    if (this.mq) this.mq.removeEventListener('change', this.onMQ);
+  }
+
+  save(extra) {
+    const s = Object.assign({ settings: this.state.settings, sessions: this.state.sessions, chips: this.state.chips, active: this.state.active }, extra || {});
+    try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {}
+  }
+  set(patch, cb) {
+    this.setState(patch, () => { this.save(); this.chrome(); if (cb) cb(); });
+  }
+  applyTheme() {
+    const t = this.state.settings.theme;
+    const dark = t === 'dark' || (t === 'system' && this.state.sysDark);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  }
+
+  // ---- chrome: tab title + favicon
+  chrome() {
+    const a = this.state.active;
+    const name = 'Pomodoro';
+    if (!a) { document.title = name; this.favicon(null); return; }
+    const t = a.kind === 'focus' ? 'Focus' : (a.kind === 'short' || a.kind === 'long') ? 'Break' : 'Timer';
+    const rem = a.paused ? a.left : a.end - Date.now();
+    const mins = Math.max(1, Math.floor(rem / 60000));
+    document.title = this.state.settings.tabTitle ? mins + 'm · ' + t : name;
+    this.favicon(a.kind);
+  }
+  favicon(kind) {
+    const colors = { focus: '#E24B4A', short: '#97C459', long: '#AFA9EC' };
+    const c = kind ? (colors[kind] || '#a4a6a8') : '#cdcfd0';
+    const c2 = document.createElement('canvas'); c2.width = 32; c2.height = 32;
+    const x = c2.getContext('2d');
+    x.beginPath(); x.arc(16, 16, 13, 0, 6.2832); x.fillStyle = c; x.fill();
+    let link = document.querySelector('link[rel="icon"]');
+    if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
+    link.href = c2.toDataURL();
+  }
+
+  // ---- audio
+  unlock() {
+    if (!this.ac) { try { this.ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
+    if (this.ac.state === 'suspended') this.ac.resume();
+  }
+  chime() {
+    if (!this.state.settings.sound || !this.ac) return;
+    const k = this.state.settings.soundKind, ac = this.ac, t0 = ac.currentTime;
+    const tone = (f, start, dur, type, peak) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t0 + start);
+      g.gain.linearRampToValueAtTime(peak, t0 + start + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+      o.connect(g); g.connect(ac.destination); o.start(t0 + start); o.stop(t0 + start + dur + 0.05);
+    };
+    if (k === 'chime') { tone(880, 0, 0.75, 'sine', 0.3); tone(1318.5, 0.13, 0.75, 'sine', 0.2); }
+    else if (k === 'wood') { tone(196, 0, 0.2, 'triangle', 0.45); tone(392, 0.005, 0.12, 'square', 0.12); tone(196, 0.26, 0.2, 'triangle', 0.3); }
+    else { tone(523.25, 0, 0.95, 'sine', 0.34); tone(784, 0.02, 0.85, 'sine', 0.14); }
+  }
+  notify(kind) {
+    if (!this.state.settings.notify || typeof Notification === 'undefined') return;
+    if (Notification.permission !== 'granted') return;
+    const body = kind === 'focus' ? 'Focus session complete' : (kind === 'short' || kind === 'long') ? 'Break complete' : 'Timer complete';
+    try { new Notification('Pomodoro', { body: body }); } catch (e) {}
+  }
+  askNotify() {
+    if (typeof Notification === 'undefined' || !this.state.settings.notify) return;
+    if (Notification.permission === 'default') {
+      Notification.requestPermission().then((p) => { if (p === 'denied') this.setState({ notifyDenied: true }); });
+    }
+  }
+
+  // ---- timer control
+  durOf(kind) {
+    const s = this.state.settings;
+    if (kind === 'focus') return s.focus;
+    if (kind === 'short') return s.short;
+    if (kind === 'long') return s.long;
+    return (s.minis[Number(kind.slice(4))] || { v: 5 }).v;
+  }
+  record(list, a) {
+    if (a.kind.indexOf('mini') === 0) return list;
+    return list.concat([{ id: uid(), ts: a.end, type: a.kind, minutes: Math.round(a.dur / 60000), intention: a.intention || '', chip: a.chip || null }]);
+  }
+  press(kind) {
+    this.unlock();
+    const a = this.state.active;
+    if (a && a.kind === kind) {
+      if (a.paused) this.set({ active: Object.assign({}, a, { paused: false, end: Date.now() + a.left }) });
+      else this.set({ active: Object.assign({}, a, { paused: true, left: a.end - Date.now() }) });
+      return;
+    }
+    this.askNotify();
+    const dur = this.durOf(kind) * 60000;
+    const chips = kind === 'focus' && this.state.chip ? this.bump(this.state.chip) : this.state.chips;
+    this.set({
+      active: { kind: kind, dur: dur, end: Date.now() + dur - 1, paused: false, left: dur, intention: kind === 'focus' ? this.state.intention : '', chip: kind === 'focus' ? this.state.chip : null },
+      chips: chips, now: Date.now()
+    });
+  }
+  bump(name) {
+    return this.state.chips.map((c) => c.name === name ? Object.assign({}, c, { used: Date.now() }) : c);
+  }
+  reset() { this.set({ active: null }); }
+  complete() {
+    const a = this.state.active;
+    if (!a) return;
+    const sessions = this.record(this.state.sessions, a);
+    this.set({ active: null, sessions: sessions }, () => { this.chime(); this.notify(a.kind); });
+  }
+
+  // ---- derived
+  remaining() {
+    const a = this.state.active;
+    if (!a) return 0;
+    return a.paused ? a.left : Math.max(0, a.end - Date.now());
+  }
+  tierVars(kind, isMini) {
+    const a = this.state.active;
+    const on = a && a.kind === kind;
+    const dim = a && !on ? 0.4 : 1;
+    const t = TIER[kind];
+    const base = isMini
+      ? '--fill:var(--subtle);--track:var(--hairline);'
+      : '--fill:var(' + t.fill + ');--ink-on:var(' + t.ink + ');--track:var(' + t.track + ');';
+    const C = isMini ? 135.1 : (kind === 'focus' ? 596.9 : 279.6);
+    let ro = C;
+    if (on) ro = C * (1 - this.remaining() / a.dur);
+    const sat = on && a.paused ? 'saturate(0.3) brightness(1.04)' : 'none';
+    return base + 'position:relative;--dim:' + dim + ';--ro:' + ro + ';--sat:' + sat;
+  }
+  circle(kind) {
+    const a = this.state.active;
+    const on = a && a.kind === kind;
+    const mini = kind.indexOf('mini') === 0;
+    const label = mini ? 'Timer' : TIER[kind].label;
+    return {
+      vars: this.tierVars(kind, mini),
+      text: on ? clock(this.remaining()) : String(this.durOf(kind)),
+      paused: !!(on && a.paused),
+      onPress: () => this.press(kind),
+      aria: on ? (a.paused ? label + ' paused, ' + clock(this.remaining()) + ' remaining' : label + ' running, ' + clock(this.remaining()) + ' remaining') : 'Start ' + label.toLowerCase() + ', ' + this.durOf(kind) + ' minutes'
+    };
+  }
+  focusSessions() { return this.state.sessions.filter((s) => s.type === 'focus'); }
+
+  renderVals() {
+    const st = this.state, s = st.settings;
+    const chipPill = (active) => active
+      ? '--chip-bg:var(--ink);--chip-fg:var(--bg);--chip-bd:var(--ink);'
+      : '--chip-bg:transparent;--chip-fg:var(--ink);--chip-bd:var(--hairline);';
+    const sw = (on) => on
+      ? '--sw-bg:var(--ink);--sw-dot:var(--bg);--sw-just:flex-end;'
+      : '--sw-bg:transparent;--sw-dot:var(--subtle);--sw-just:flex-start;';
+
+    // today
+    const t0 = startOfDay(Date.now());
+    const today = st.sessions.filter((x) => x.ts >= t0);
+    const todayFocus = today.filter((x) => x.type === 'focus').reduce((n, x) => n + x.minutes, 0);
+    const dots = today.map((x, i) => ({
+      vars: '--dot:var(' + TIER[x.type].fill + ');--tip:' + (st.hoverDot === i ? 'block' : 'none') + ';display:block',
+      enter: () => this.setState({ hoverDot: i }),
+      leave: () => this.setState({ hoverDot: null }),
+      aria: TIER[x.type].label + ', ' + x.minutes + ' minutes, ' + timeOf(x.ts) + (x.intention ? ', ' + x.intention : ''),
+      tip: (x.intention || TIER[x.type].label) + (x.chip ? ' · ' + x.chip : '') + ' · ' + timeOf(x.ts)
+    }));
+
+    // week
+    const w0 = t0 - 6 * DAYMS;
+    const wk = this.focusSessions().filter((x) => x.ts >= w0);
+    const wkMin = wk.reduce((n, x) => n + x.minutes, 0);
+
+    // chip stats
+    const totals = {};
+    this.focusSessions().forEach((x) => { if (x.chip) { totals[x.chip] = totals[x.chip] || { m: 0, n: 0 }; totals[x.chip].m += x.minutes; totals[x.chip].n++; } });
+    const ordered = st.chips.slice().sort((a, b) => (totals[b.name] ? totals[b.name].m : 0) - (totals[a.name] ? totals[a.name].m : 0));
+    const max = Math.max(1, ...ordered.map((c) => totals[c.name] ? totals[c.name].m : 0));
+    const chipStats = ordered.map((c) => {
+      const tt = totals[c.name] || { m: 0, n: 0 };
+      return {
+        name: c.name, meta: fmtDur(tt.m) + ' · ' + tt.n,
+        barVars: '--w:' + Math.round((tt.m / max) * 100) + '%',
+        editing: st.editChip === c.id, notEditing: st.editChip !== c.id, draft: st.editDraft,
+        onEdit: () => this.setState({ editChip: c.id, editDraft: c.name, mergeChip: null }),
+        onDraft: (e) => this.setState({ editDraft: e.target.value }),
+        onDraftKey: (e) => { if (e.key === 'Enter') e.target.blur(); if (e.key === 'Escape') this.setState({ editChip: null }); },
+        onCommit: () => {
+          const name = (st.editDraft || '').trim();
+          if (!name || name === c.name) { this.setState({ editChip: null }); return; }
+          this.set({
+            editChip: null,
+            chips: st.chips.map((x) => x.id === c.id ? Object.assign({}, x, { name: name }) : x),
+            sessions: st.sessions.map((x) => x.chip === c.name ? Object.assign({}, x, { chip: name }) : x),
+            chip: st.chip === c.name ? name : st.chip
+          });
+        },
+        merging: st.mergeChip === c.id,
+        onMerge: () => this.setState({ mergeChip: st.mergeChip === c.id ? null : c.id, editChip: null }),
+        onDelete: () => this.set({
+          chips: st.chips.filter((x) => x.id !== c.id),
+          sessions: st.sessions.map((x) => x.chip === c.name ? Object.assign({}, x, { chip: null }) : x),
+          chip: st.chip === c.name ? null : st.chip
+        }),
+        targets: ordered.filter((o) => o.id !== c.id).map((o) => ({
+          name: o.name,
+          onPick: () => this.set({
+            mergeChip: null,
+            chips: st.chips.filter((x) => x.id !== c.id),
+            sessions: st.sessions.map((x) => x.chip === c.name ? Object.assign({}, x, { chip: o.name }) : x),
+            chip: st.chip === c.name ? o.name : st.chip
+          })
+        }))
+      };
+    });
+
+    // history
+    const byDay = {};
+    st.sessions.forEach((x) => { const d = startOfDay(x.ts); (byDay[d] = byDay[d] || []).push(x); });
+    const days = Object.keys(byDay).map(Number).sort((a, b) => b - a).map((d) => {
+      const items = byDay[d].slice().sort((a, b) => b.ts - a.ts);
+      return {
+        date: dateLabel(d),
+        total: fmtDur(items.filter((x) => x.type === 'focus').reduce((n, x) => n + x.minutes, 0)),
+        dots: items.slice().reverse().map((x) => ({ vars: '--dot:var(' + TIER[x.type].fill + ');display:block' })),
+        open: st.openDay === d,
+        onToggle: () => this.setState({ openDay: st.openDay === d ? null : d }),
+        items: items.map((x) => ({
+          vars: '--dot:var(' + TIER[x.type].fill + ');display:block',
+          label: x.intention || TIER[x.type].label,
+          chip: x.chip ? '· ' + x.chip : '',
+          right: x.minutes + 'm · ' + timeOf(x.ts)
+        }))
+      };
+    });
+
+    const chipRow = st.chips.slice().sort((a, b) => b.used - a.used).map((c) => ({
+      name: c.name,
+      vars: chipPill(st.chip === c.name),
+      onPick: (e) => { e.preventDefault(); this.set({ chip: st.chip === c.name ? null : c.name }); }
+    }));
+
+    const kinds = [{ id: 'soft', name: 'Soft' }, { id: 'chime', name: 'Chime' }, { id: 'wood', name: 'Wood' }];
+    const themeOpts = [{ id: 'light', name: 'Light' }, { id: 'dark', name: 'Dark' }, { id: 'system', name: 'System' }];
+    const setS = (patch, cb) => this.set({ settings: Object.assign({}, s, patch) }, cb);
+    const num = (e, min, max) => Math.max(min, Math.min(max, Number(e.target.value) || min));
+
+    return {
+      isMain: st.view === 'main', isAbout: st.view === 'about',
+      goMain: () => this.setState({ view: 'main' }),
+      goAbout: () => this.setState({ view: 'about', info: false, learnOpen: false }),
+      learnOpen: st.learnOpen,
+      learnLabel: st.learnOpen ? 'Less on the technique' : 'More on the technique',
+      toggleLearn: () => this.setState({ learnOpen: !st.learnOpen }),
+      sidebar: st.sidebar, settingsOpen: st.settingsOpen, info: st.info,
+      toggleSidebar: () => this.setState({ sidebar: !st.sidebar }),
+      toggleInfo: () => this.setState({ info: !st.info }),
+      openInfo: () => this.setState({ info: true }),
+      closeInfo: () => this.setState({ info: false }),
+      openSettings: () => this.setState({ settingsOpen: true }), closeSettings: () => this.setState({ settingsOpen: false, clearText: '' }),
+      cycleTheme: () => setS({ theme: s.theme === 'light' ? 'dark' : s.theme === 'dark' ? 'system' : 'light' }, () => this.applyTheme()),
+
+      intention: st.intention,
+      onIntention: (e) => this.setState({ intention: e.target.value }),
+      onIntentionKey: (e) => { if (e.key === 'Enter') { e.target.blur(); this.press('focus'); } },
+      openChipRow: () => this.setState({ chipRow: true }),
+      closeChipRow: () => { setTimeout(() => { if (this.state.newChip === null) this.setState({ chipRow: false }); }, 140); },
+      chipRowOpen: st.chipRow, chipRow: chipRow,
+      newChipOpen: st.newChip !== null, newChipClosed: st.newChip === null, newChip: st.newChip || '',
+      startNewChip: (e) => { e.preventDefault(); this.setState({ newChip: '' }); },
+      onNewChip: (e) => this.setState({ newChip: e.target.value }),
+      cancelNewChip: () => this.setState({ newChip: null }),
+      onNewChipKey: (e) => {
+        if (e.key === 'Escape') this.setState({ newChip: null });
+        if (e.key !== 'Enter') return;
+        const name = (st.newChip || '').trim();
+        if (!name || st.chips.some((c) => c.name === name)) { this.setState({ newChip: null }); return; }
+        this.set({ chips: st.chips.concat([{ id: uid(), name: name, used: Date.now() }]), chip: name, newChip: null });
+      },
+
+      focusT: this.circle('focus'),
+      breaks: [this.circle('short'), this.circle('long')],
+      minis: s.minis.map((m, i) => this.circle('mini' + i)),
+      onReset: () => this.reset(),
+
+      todayLabel: today.length ? 'Today · ' + fmtDur(todayFocus) : 'No sessions yet',
+      dots: dots,
+      week: { total: fmtDur(wkMin), count: String(wk.length), avg: fmtDur(wkMin / 7) },
+      chipStats: chipStats, noChips: st.chips.length === 0,
+      days: days, noSessions: st.sessions.length === 0,
+
+      sFocus: s.focus, sShort: s.short, sLong: s.long,
+      onFocusDur: (e) => setS({ focus: num(e, 1, 180) }),
+      onShortDur: (e) => setS({ short: num(e, 1, 60) }),
+      onLongDur: (e) => setS({ long: num(e, 1, 90) }),
+      miniSettings: s.minis.map((m, i) => ({
+        v: m.v,
+        onNum: (e) => setS({ minis: s.minis.map((x, j) => j === i ? Object.assign({}, x, { v: num(e, 1, 180) }) : x) })
+      })),
+      sound: s.sound, soundVars: sw(s.sound), toggleSound: () => { this.unlock(); setS({ sound: !s.sound }); },
+      soundKinds: kinds.map((k) => ({ name: k.name, vars: chipPill(s.soundKind === k.id), onPick: () => { this.unlock(); setS({ soundKind: k.id }, () => this.chime()); } })),
+      notify: s.notify, notifyVars: sw(s.notify && !st.notifyDenied), notifyDenied: st.notifyDenied,
+      toggleNotify: () => {
+        if (st.notifyDenied) return;
+        const next = !s.notify;
+        setS({ notify: next }, () => { if (next) this.askNotify(); });
+      },
+      themes: themeOpts.map((t) => ({ name: t.name, vars: chipPill(s.theme === t.id), onPick: () => setS({ theme: t.id }, () => this.applyTheme()) })),
+      tabTitle: s.tabTitle, titleVars: sw(s.tabTitle), toggleTabTitle: () => setS({ tabTitle: !s.tabTitle }),
+
+      exportJSON: () => this.download('pomodoro.json', 'application/json', JSON.stringify({ settings: s, sessions: st.sessions, chips: st.chips }, null, 2)),
+      exportCSV: () => {
+        const rows = [['date', 'time', 'type', 'minutes', 'intention', 'chip']].concat(st.sessions.map((x) => [
+          new Date(x.ts).toISOString().slice(0, 10), timeOf(x.ts), x.type, x.minutes,
+          '"' + String(x.intention || '').replace(/"/g, '""') + '"', x.chip || ''
+        ]));
+        this.download('pomodoro.csv', 'text/csv', rows.map((r) => r.join(',')).join('\n'));
+      },
+      onImport: (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const d = JSON.parse(r.result);
+            this.set({ settings: Object.assign({}, DEF, d.settings || {}), sessions: d.sessions || [], chips: d.chips || [] }, () => this.applyTheme());
+          } catch (err) { alert('That file could not be read. Import a JSON file exported from this app.'); }
+        };
+        r.readAsText(f);
+      },
+      clearText: st.clearText, onClearText: (e) => this.setState({ clearText: e.target.value }),
+      clearDisabled: st.clearText.trim().toLowerCase() !== 'delete',
+      clearVars: st.clearText.trim().toLowerCase() === 'delete'
+        ? '--clear-bd:var(--focus-fill);--clear-fg:var(--focus-fill);--clear-op:1'
+        : '--clear-bd:var(--hairline);--clear-fg:var(--muted);--clear-op:0.4',
+      clearAll: () => {
+        if (st.clearText.trim().toLowerCase() !== 'delete') return;
+        try { localStorage.removeItem(K); } catch (e) {}
+        this.set({ sessions: [], chips: [], chip: null, active: null, intention: '', clearText: '', settingsOpen: false, openDay: null });
+      }
+    };
+  }
+
+  download(name, type, data) {
+    const b = new Blob([data], { type: type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+}
+
+</script>
+</body>
+</html>
