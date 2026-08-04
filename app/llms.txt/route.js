@@ -11,7 +11,7 @@ export const dynamic = 'force-static';
 
 const BODY = `# XUsPomodoro
 
-> A free Pomodoro and quick timer that keeps everything in the browser. One focus timer, two breaks that never start on their own, and three quick timers. No account, no sync, no tracking, no ads. Part of the XUsAll family of free, privacy-respecting software.
+> A simple, secure, robust Pomodoro timer and utility app. One focus timer, two breaks, and three quick timers, with a running history of what you finished. Free, no account, no ads, and it works offline. Part of the XUsAll family of free software.
 
 Corrections and questions go to ${CONTACT_EMAIL}.
 
@@ -26,9 +26,11 @@ Set an intention, press the focus circle, and work until it completes. Breaks ar
 
 Sessions can carry free text and an optional chip, which groups many sessions into one long-term total.
 
-## Privacy
+Timers run off a stored end timestamp rather than a tick counter, so a throttled background tab, a closed laptop, or a browser crash cannot stretch or lose a session. A timer in progress is restored on reload, and one that finished while you were away is recorded when you come back.
 
-All data lives in this browser's localStorage under a single key. The app makes no network calls of any kind: no account, no server, no sync, no analytics. Export to JSON or CSV from the sidebar. Clearing browser data clears the app.
+## Durability and data
+
+Installable as a web app, and the whole thing runs offline once loaded. All data lives in this browser under a single storage key, so there is no server to go down and no account to lose access to. Export to JSON or CSV from the sidebar at any time. Clearing browser data clears the app.
 
 ## Deliberately not included
 

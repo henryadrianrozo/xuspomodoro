@@ -94,12 +94,15 @@ figures make a running clock visibly shudder.
 
 Sentence case everywhere. No title case, no all caps, no small caps.
 
-Sizes in use: 44 (focus circle), 32 (page h1), 22 (break circles), 19 (About
-headings, sidebar summary numbers), 15 (body), 14 (nested About copy), 13.5
-(intention input), 13 (wordmark, settings inputs), 12.5 (settings labels,
-sidebar rows), 12 (mini circles, popover rows, small buttons), 11.5 (chips,
-today label, Reset link), 11 (sidebar section labels, meta), 10.5 (helper text,
-sidebar micro-actions).
+Sizes in use: 51 (focus circle), 32 (page h1), 25 (break circles), 19 (About
+headings, sidebar summary numbers), 15 (body, intention input), 14 (nested About
+copy, mini circles), 13 (wordmark, today label, settings inputs), 12.5 (chips,
+Reset link, settings labels, sidebar rows), 12 (popover rows, small buttons),
+11.5 (chip helper text, dot tooltips), 11 (sidebar section labels, meta), 10.5
+(sidebar micro-actions and footnotes).
+
+The centered stack uses larger type than the sidebar and settings on purpose.
+Chrome stays quiet; the thing you actually look at while working does not.
 
 ---
 
@@ -109,12 +112,19 @@ Three permanent tiers plus the mini row. **They never merge, morph, or move.**
 
 | Tier | Outer box | Circle | Ring radius | Stroke | Circumference | Text |
 |---|---|---|---|---|---|---|
-| Focus | 196 | 180 | 95 | 2.5 | 596.9 | 44 |
-| Break | 92 | 80 | 44.5 | 2 | 279.6 | 22 |
-| Mini | 46 | 38 | 21.5 | 1.5 | 135.1 | 12 |
+| Focus | 226 | 208 | 110 | 2.5 | 691.2 | 51 |
+| Break | 106 | 92 | 51.5 | 2 | 323.6 | 25 |
+| Mini | 53 | 44 | 25 | 1.5 | 157.1 | 14 |
 
-Values live in `GEOMETRY` in `lib/tiers.js`. Circumference must match the
-rendered radius or the arc will not read as full at rest.
+The radius, stroke, and circumference live in `GEOMETRY` in `lib/tiers.js`; box,
+circle, and text size live on the `.circle--*` classes in `app/globals.css` as
+`--box`, `--face`, and `--fs`. **All six move together.** Circumference must
+equal `2 π r` or the arc will not read as full at rest, and box minus circle is
+the ring gap.
+
+These are one step up from the handoff's original sizes (196 / 92 / 46), which
+sat too small on a desktop screen for something meant to be read across a room.
+The proportions between the three tiers are unchanged.
 
 Each circle is a button holding an absolutely positioned SVG rotated `-90deg`
 (so the drain starts at twelve o'clock) plus the filled circle. The SVG holds a

@@ -11,8 +11,14 @@ network calls of any kind.
 
 ## The mission, in one line
 
-A Pomodoro and quick timer that keeps everything in this browser. Free, no
-account, no tracking, and powerful without ever looking like it.
+A simple, secure, robust Pomodoro timer and utility app. Free, no account, and
+powerful without ever looking like it.
+
+**Positioning note:** the crawler-facing copy leads with simple, secure, and
+robust, not with privacy. Everything does stay in the browser and that is worth
+one factual line, but privacy is not the pitch and should not headline the
+title, description, manifest, OG card, or llms.txt. The in-app and About copy is
+the handoff's verbatim wording and stays as written.
 
 ## The name
 

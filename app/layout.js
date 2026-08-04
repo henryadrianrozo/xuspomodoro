@@ -4,11 +4,11 @@ import { SITE_NAME, SITE_URL, PARENT_URL, CONTACT_EMAIL } from '@/lib/site';
 import { STORAGE_KEY } from '@/lib/tiers';
 
 const DESCRIPTION =
-  'A Pomodoro and quick timer that keeps everything in this browser. One focus timer, two breaks, three quick timers, and a history that never leaves your machine. Free, no account, no tracking.';
+  'A simple, secure, robust Pomodoro timer and utility app. One focus timer, two breaks, three quick timers, and a running history of what you finished. Free, no account, works offline.';
 
 export const metadata = {
   title: {
-    default: 'XUsPomodoro | A private Pomodoro timer',
+    default: 'XUsPomodoro | A simple, robust Pomodoro timer',
     template: `%s | ${SITE_NAME}`
   },
   description: DESCRIPTION,
@@ -20,12 +20,12 @@ export const metadata = {
     siteName: SITE_NAME,
     locale: 'en_US',
     url: SITE_URL,
-    title: 'XUsPomodoro | A private Pomodoro timer',
+    title: 'XUsPomodoro | A simple, robust Pomodoro timer',
     description: DESCRIPTION
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'XUsPomodoro | A private Pomodoro timer',
+    title: 'XUsPomodoro | A simple, robust Pomodoro timer',
     description: DESCRIPTION
   },
   verification: {

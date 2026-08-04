@@ -6,7 +6,7 @@ import AboutExpander from '@/components/AboutExpander';
 export const metadata = {
   title: 'About',
   description:
-    'What the Pomodoro Technique is, how XUsPomodoro works, and who builds it. A free Pomodoro and quick timer that keeps everything in your browser.',
+    'What the Pomodoro Technique is, how XUsPomodoro works, and who builds it. A simple, secure, robust Pomodoro timer and utility app, free and with no account.',
   alternates: { canonical: '/about' }
 };
 

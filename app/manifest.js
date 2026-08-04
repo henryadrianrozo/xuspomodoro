@@ -7,9 +7,9 @@ export const dynamic = 'force-static';
 
 export default function manifest() {
   return {
-    name: `${SITE_NAME}: a private Pomodoro timer`,
+    name: `${SITE_NAME}: a simple, robust Pomodoro timer`,
     short_name: SITE_NAME,
-    description: 'A Pomodoro and quick timer that keeps everything in this browser.',
+    description: 'A simple, secure, robust Pomodoro timer and utility app.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

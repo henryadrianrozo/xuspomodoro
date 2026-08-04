@@ -179,13 +179,19 @@ a:hover {
 
 /* ---------- main screen ---------- */
 
+/* The stack is centered, but the padding is deliberately bottom-heavy so it
+   sits above the optical center. Dead center reads low on a tall screen, and
+   extra dot rows grow downward from here rather than pushing the timer up. */
 .app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 56px 24px 64px;
+  /* 40 + content + 120 keeps the empty stack inside an 800px tall laptop
+     screen without scrolling. Growing the bottom value further starts
+     clipping. */
+  padding: 40px 24px 120px;
 }
 
 /* Chrome, not content: pinned to the viewport corners rather than sitting in
@@ -224,42 +230,48 @@ a:hover {
 /* ---------- intention field and chips ---------- */
 
 .intention {
-  width: 320px;
+  width: 360px;
   max-width: 100%;
-  height: 38px;
+  height: 44px;
   border-radius: 999px;
   border: 0.5px solid var(--hairline);
   background: var(--bg);
-  padding: 0 16px;
-  font-size: 13.5px;
+  padding: 0 18px;
+  font-size: 15px;
   outline: none;
   text-align: center;
 }
 
+/* Once the field has focus the prompt has done its job, and leaving it under a
+   blinking caret reads as text that will not delete. */
+.intention:focus::placeholder {
+  color: transparent;
+}
+
 .chip-hint {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--subtle);
-  margin-top: 12px;
+  margin-top: 14px;
   text-align: center;
-  max-width: 300px;
+  max-width: 340px;
   line-height: 1.5;
 }
 
 .chip-row {
-  width: 360px;
+  width: 400px;
   max-width: 100%;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
   justify-content: center;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .chip {
-  height: 26px;
-  padding: 0 11px;
+  height: 30px;
+  padding: 0 13px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   border: 0.5px solid var(--hairline);
   background: transparent;
   color: var(--ink);
@@ -273,13 +285,13 @@ a:hover {
 }
 
 .chip-add {
-  height: 26px;
-  width: 26px;
+  height: 30px;
+  width: 30px;
   border-radius: 999px;
   border: 0.5px solid var(--hairline);
   background: none;
   color: var(--subtle);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -288,20 +300,20 @@ a:hover {
 }
 
 .chip-input {
-  height: 26px;
-  width: 96px;
+  height: 30px;
+  width: 110px;
   border-radius: 999px;
   border: 0.5px solid var(--hairline);
   background: var(--bg);
-  padding: 0 11px;
-  font-size: 11.5px;
+  padding: 0 13px;
+  font-size: 12.5px;
   outline: none;
 }
 
 /* The stack keeps its rhythm whether or not the chip row is showing, so the
    circles do not jump when the intention field takes focus. */
 .stack-gap {
-  height: 36px;
+  height: 40px;
 }
 
 /* ---------- timer circles ---------- */
@@ -359,10 +371,12 @@ a:hover {
   transition: filter 200ms var(--ease-standard);
 }
 
+/* Box, face, and font come in threes and must move together with the radius
+   and circumference in GEOMETRY (lib/tiers.js). Box minus face is the ring gap. */
 .circle--focus {
-  --box: 196px;
-  --face: 180px;
-  --fs: 44px;
+  --box: 226px;
+  --face: 208px;
+  --fs: 51px;
 }
 
 .circle--focus .circle-face {
@@ -370,17 +384,17 @@ a:hover {
 }
 
 .circle--break {
-  --box: 92px;
-  --face: 80px;
-  --fs: 22px;
+  --box: 106px;
+  --face: 92px;
+  --fs: 25px;
 }
 
 /* Mini timers: surface fill and a single arc, no track. There is deliberately
    no edit affordance here; editing happens only in settings. */
 .circle--mini {
-  --box: 46px;
-  --face: 38px;
-  --fs: 12px;
+  --box: 53px;
+  --face: 44px;
+  --fs: 14px;
 }
 
 .circle--mini .circle-face {
@@ -402,51 +416,52 @@ a:hover {
   border: 0;
   background: none;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 12.5px;
   padding: 4px;
 }
 
 .breaks-row {
   display: flex;
-  gap: 28px;
-  margin-top: 26px;
+  gap: 32px;
+  margin-top: 30px;
 }
 
 .minis-row {
   display: flex;
-  gap: 18px;
+  gap: 21px;
 }
 
 /* ---------- today ---------- */
 
 .today {
-  margin-top: 34px;
+  margin-top: 38px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
 .today-label {
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.01em;
 }
 
-/* 111px fits exactly seven 9px dots with 8px gaps, so rows break predictably
-   and extra rows push the mini timers down rather than reflowing. */
+/* 124px fits exactly seven 10px dots with 9px gaps, so rows break predictably
+   and extra rows push the mini timers down rather than reflowing. Changing the
+   dot size or gap means recomputing this width: 7d + 6g. */
 .dot-row {
-  width: 111px;
+  width: 124px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 9px;
   justify-content: center;
 }
 
 .dot {
   position: relative;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 999px;
   background: var(--dot);
   display: block;
@@ -454,26 +469,26 @@ a:hover {
 
 .dot-tip {
   position: absolute;
-  bottom: 16px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
   background: var(--ink);
   color: var(--bg);
-  font-size: 10.5px;
+  font-size: 11.5px;
   line-height: 1.5;
-  padding: 5px 8px;
+  padding: 5px 9px;
   border-radius: 6px;
   z-index: 20;
   text-align: center;
 }
 
 .divider {
-  width: 240px;
+  width: 276px;
   max-width: 100%;
   height: 0.5px;
   background: var(--hairline);
-  margin: 34px 0 30px;
+  margin: 38px 0 34px;
 }
 
 /* ---------- info popover ---------- */

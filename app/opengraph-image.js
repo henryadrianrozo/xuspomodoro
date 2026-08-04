@@ -5,7 +5,7 @@ import { ImageResponse } from 'next/og';
 // Deliberately NOT `runtime = 'edge'`. Edge opts the route out of static
 // generation, so the image would render on every request instead of once at
 // build time, and slow social crawlers sometimes give up rather than wait.
-export const alt = 'XUsPomodoro: a Pomodoro and quick timer that stays in your browser';
+export const alt = 'XUsPomodoro: a simple, secure, robust Pomodoro timer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -54,7 +54,7 @@ export default function OgImage() {
           <span style={{ color: '#e24b4a' }}>Pomodoro</span>
         </div>
         <div style={{ display: 'flex', marginTop: 18, fontSize: 24, color: '#6a6a6a' }}>
-          Everything stays in your browser.
+          Simple, secure, and built to last.
         </div>
       </div>
     ),
