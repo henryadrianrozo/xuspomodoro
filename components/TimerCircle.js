@@ -13,7 +13,7 @@ export function circleVars({ kind, variant, active, remaining }) {
   const offset = on ? geo.circumference * (1 - remaining / active.dur) : geo.circumference;
   const base =
     variant === 'mini'
-      ? { '--fill': 'var(--subtle)', '--track': 'var(--hairline)' }
+      ? { '--fill': 'var(--mini-fill)', '--track': 'var(--hairline)' }
       : {
           '--fill': `var(${TIER[kind].fill})`,
           '--ink-on': `var(${TIER[kind].ink})`,

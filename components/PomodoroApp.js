@@ -367,13 +367,25 @@ export default function PomodoroApp() {
 
   const commitNewChip = () => {
     const name = (chipDraft || '').trim();
-    if (!name || data.chips.some((c) => c.name === name)) {
+    if (!name || data.chips.some((c) => c.name === name) || data.chips.length >= 20) {
       setChipDraft(null);
       return;
     }
     setData((prev) => ({ ...prev, chips: prev.chips.concat([{ id: uid(), name, used: Date.now() }]) }));
     setChip(name);
     setChipDraft(null);
+  };
+
+  // Shared by the chip row's own delete button and the sidebar's chip-stats
+  // editor: keeps the sessions, only clears their chip, so past history is
+  // never lost, just un-tagged.
+  const deleteChip = (s) => {
+    setData((prev) => ({
+      ...prev,
+      chips: prev.chips.filter((c) => c.id !== s.id),
+      sessions: prev.sessions.map((x) => (x.chip === s.name ? { ...x, chip: null } : x))
+    }));
+    if (chip === s.name) setChip(null);
   };
 
   const chipEdit = {
@@ -408,14 +420,7 @@ export default function PomodoroApp() {
       setEditChipId(null);
     },
     // Delete keeps the sessions and clears their chip.
-    onDelete: (s) => {
-      setData((prev) => ({
-        ...prev,
-        chips: prev.chips.filter((c) => c.id !== s.id),
-        sessions: prev.sessions.map((x) => (x.chip === s.name ? { ...x, chip: null } : x))
-      }));
-      if (chip === s.name) setChip(null);
-    },
+    onDelete: deleteChip,
     // Reassigns every session and deletes the source.
     onMergeInto: (s, targetName) => {
       setMergeChipId(null);
@@ -497,6 +502,7 @@ export default function PomodoroApp() {
               chips={mruChips}
               selected={chip}
               onPick={(name) => setChip((cur) => (cur === name ? null : name))}
+              onDelete={deleteChip}
               draft={chipDraft}
               onStartDraft={() => setChipDraft('')}
               onDraftChange={setChipDraft}
@@ -505,6 +511,7 @@ export default function PomodoroApp() {
                 if (e.key === 'Enter') commitNewChip();
               }}
               onDraftBlur={() => setChipDraft(null)}
+              atMax={data.chips.length >= 20}
             />
           )}
         </div>

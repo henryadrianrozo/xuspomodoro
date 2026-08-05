@@ -33,6 +33,13 @@
   --long-ink: #0c0c0c;
   --long-track: #dfd9ff;
 
+  /* Mini timers' own identity: a tomato-seed beige. --mini-fill is the
+     running drain-arc (needs to read against the page, not just the face, so
+     it is more saturated than the resting color); --mini-face is the pale
+     resting circle background. */
+  --mini-fill: #ae8a3c;
+  --mini-face: #e8d6ae;
+
   /* The one brand color, and the focus tier fill. Same value on purpose: the
      brand color is the focus color. It also lives in lib/chrome.js,
      app/icon.svg, app/apple-icon.js, and app/opengraph-image.js. Move all five
@@ -54,6 +61,7 @@
   --focus-track: #4d1d19;
   --short-track: #2e4a1b;
   --long-track: #2e2860;
+  --mini-face: #4a3f2e;
 }
 
 * {
@@ -178,7 +186,14 @@ a:hover {
   display: inline-flex;
 }
 
-.wm-x,
+/* The X takes the short-break green rather than the brand red, a deliberate
+   divergence from the rest of the family's single-color wordmark rule,
+   matching the multi-color wordmark treatment already used on the portfolio
+   and xusall product cards. */
+.wm-x {
+  color: var(--short-fill);
+}
+
 .wm-pomodoro {
   color: var(--brand);
 }
@@ -266,9 +281,9 @@ a:hover {
 
 /* The chip area occupies a fixed slot whether or not it has anything in it, so
    focusing the intention field fills the slot instead of inserting layout.
-   76px covers the hint line, its margin, and one 30px row of chips. A chip list
-   long enough to wrap to a second row will still grow it, which at 400px wide
-   takes about six chips. */
+   Covers the hint line, its margin, and one 30px row of chips. The row never
+   wraps to a second line now (it scrolls horizontally instead), so this never
+   needs to grow past one row regardless of how many chips exist. */
 .chip-slot {
   height: clamp(60px, 9vh, 76px);
   display: flex;
@@ -285,14 +300,27 @@ a:hover {
   line-height: 1.5;
 }
 
+/* Once there are enough chips to outgrow 400px, the row scrolls horizontally
+   (a two-finger trackpad swipe, no JS needed) rather than wrapping to a
+   second line, which is what used to crowd the space above the focus circle.
+   The scrollbar itself stays hidden across engines; the row still scrolls,
+   there's just no visible track. */
 .chip-row {
   width: 400px;
   max-width: 100%;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
   gap: 7px;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
 }
 
 .chip {
@@ -304,12 +332,45 @@ a:hover {
   background: transparent;
   color: var(--ink);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .chip.is-on {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
+}
+
+/* Wraps a selected chip together with its delete button. A chip cannot
+   contain a nested button (invalid HTML), so the delete affordance is a
+   sibling positioned over the chip's corner instead. */
+.chip-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.chip-delete {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline);
+  background: var(--bg);
+  color: var(--muted);
+  padding: 0;
+  font-size: 11px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip-delete:hover {
+  color: var(--ink);
+  border-color: var(--muted);
 }
 
 .chip-add {
@@ -319,6 +380,7 @@ a:hover {
   border: 0.5px solid var(--hairline);
   background: none;
   color: var(--subtle);
+  flex-shrink: 0;
   font-size: 15px;
   line-height: 1;
   display: flex;
@@ -336,14 +398,15 @@ a:hover {
   padding: 0 13px;
   font-size: 12.5px;
   outline: none;
+  flex-shrink: 0;
 }
 
 /* The stack keeps its rhythm whether or not the chip row is showing, so the
-   circles do not jump when the intention field takes focus. */
-/* Small, because the reserved chip slot above already supplies most of the
-   breathing room between the field and the focus circle. */
+   circles do not jump when the intention field takes focus. Widened once the
+   chip row stopped wrapping to a second line, which had been the larger,
+   less predictable source of crowding in this same area. */
 .stack-gap {
-  height: clamp(6px, 1vh, 12px);
+  height: clamp(12px, 2.4vh, 26px);
 }
 
 /* ---------- timer circles ---------- */
@@ -436,9 +499,9 @@ a:hover {
 }
 
 .circle--mini .circle-face {
-  background: var(--surface);
+  background: var(--mini-face);
   border: 0.5px solid var(--hairline);
-  color: var(--muted);
+  color: var(--ink);
 }
 
 .reset-link {
