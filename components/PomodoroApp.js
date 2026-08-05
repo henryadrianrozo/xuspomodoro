@@ -239,8 +239,10 @@ export default function PomodoroApp() {
 
   useEffect(() => {
     if (!mounted) return;
-    setFavicon(active ? active.kind : null);
-  }, [mounted, active]);
+    setFavicon(active ? active.kind : null, active ? remaining / active.dur : null);
+    // remaining is read fresh, same as the setTitle effect above; tick is what
+    // drives the redraw cadence while a timer runs.
+  }, [mounted, active, tick]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- service worker
 
