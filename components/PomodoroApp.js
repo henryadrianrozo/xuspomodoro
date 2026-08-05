@@ -66,7 +66,11 @@ export default function PomodoroApp() {
   const [editChipId, setEditChipId] = useState(null);
   const [editDraft, setEditDraft] = useState('');
   const [mergeChipId, setMergeChipId] = useState(null);
-  const [notifyDenied, setNotifyDenied] = useState(false);
+  // 'default' | 'granted' | 'denied' | 'unsupported'. Tracked as its own
+  // three-state value rather than a denied-only flag, because 'default'
+  // (never decided, e.g. Chrome's quiet permission chip dismissed without a
+  // choice) used to read the same as granted and fail silently.
+  const [notifyPermission, setNotifyPermission] = useState('default');
   const [sysDark, setSysDark] = useState(false);
   const [importError, setImportError] = useState('');
 
@@ -93,9 +97,7 @@ export default function PomodoroApp() {
 
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     setSysDark(mq.matches);
-    if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
-      setNotifyDenied(true);
-    }
+    setNotifyPermission(typeof Notification !== 'undefined' ? Notification.permission : 'unsupported');
     setData(next);
     setMounted(true);
 
@@ -155,9 +157,7 @@ export default function PomodoroApp() {
       // Requested on the first timer start, never on page load.
       if (typeof Notification !== 'undefined' && current.settings.notify) {
         if (Notification.permission === 'default') {
-          Notification.requestPermission().then((p) => {
-            if (p === 'denied') setNotifyDenied(true);
-          });
+          Notification.requestPermission().then((p) => setNotifyPermission(p));
         }
       }
 
@@ -554,7 +554,7 @@ export default function PomodoroApp() {
       {settingsOpen && (
         <SettingsDialog
           settings={data.settings}
-          notifyDenied={notifyDenied}
+          notifyPermission={notifyPermission}
           importError={importError}
           clearText={clearText}
           onClose={() => {
@@ -576,14 +576,16 @@ export default function PomodoroApp() {
             if (data.settings.sound) audio.play(id);
           }}
           onToggleNotify={() => {
-            if (notifyDenied) return;
+            if (notifyPermission === 'denied') return;
             const next = !data.settings.notify;
             setSetting({ notify: next });
             if (next && typeof Notification !== 'undefined' && Notification.permission === 'default') {
-              Notification.requestPermission().then((p) => {
-                if (p === 'denied') setNotifyDenied(true);
-              });
+              Notification.requestPermission().then((p) => setNotifyPermission(p));
             }
+          }}
+          onRequestNotify={() => {
+            if (typeof Notification === 'undefined') return;
+            Notification.requestPermission().then((p) => setNotifyPermission(p));
           }}
           onPickTheme={(id) => setSetting({ theme: id })}
           onToggleTabTitle={() => setSetting({ tabTitle: !data.settings.tabTitle })}

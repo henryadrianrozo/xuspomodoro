@@ -47,7 +47,7 @@ function NumberField({ value, min, max, onCommit, label, ariaLabel }) {
 
 export default function SettingsDialog({
   settings,
-  notifyDenied,
+  notifyPermission,
   importError,
   clearText,
   onClose,
@@ -56,6 +56,7 @@ export default function SettingsDialog({
   onToggleSound,
   onPickSound,
   onToggleNotify,
+  onRequestNotify,
   onPickTheme,
   onToggleTabTitle,
   onExportJSON,
@@ -143,15 +144,24 @@ export default function SettingsDialog({
           <div className="switch-row">
             <span className="switch-label">Notifications</span>
             <Switch
-              checked={settings.notify && !notifyDenied}
+              checked={settings.notify && notifyPermission === 'granted'}
               onToggle={onToggleNotify}
               label="Notifications"
             />
           </div>
-          {notifyDenied && (
+          {settings.notify && notifyPermission === 'denied' && (
             <div className="note">
               This browser is blocking notifications. Allow them for this site in browser settings to turn
               them back on.
+            </div>
+          )}
+          {settings.notify && notifyPermission === 'default' && (
+            <div className="note">
+              Notifications need one more step: allow them when your browser asks, or{' '}
+              <button type="button" className="inline-link" onClick={onRequestNotify}>
+                enable them now
+              </button>
+              .
             </div>
           )}
         </div>
