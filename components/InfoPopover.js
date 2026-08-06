@@ -42,6 +42,18 @@ export default function InfoPopover({ open, onOpen, onClose, onToggle }) {
             <Link className="popover-about" href="/about">
               About
             </Link>
+            <div className="hair" />
+            <div className="popover-line">
+              Enjoying what we do. Tips are greatly appreciated. This is independently run and hosted.
+            </div>
+            <a
+              className="popover-about"
+              href="https://ko-fi.com/xusall"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Tip here
+            </a>
           </div>
         </div>
       )}
