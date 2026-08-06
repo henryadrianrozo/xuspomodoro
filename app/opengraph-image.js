@@ -54,7 +54,7 @@ export default function OgImage() {
           <span style={{ color: '#ff3b30' }}>Pomodoro</span>
         </div>
         <div style={{ display: 'flex', marginTop: 18, fontSize: 24, color: '#6a6a6a' }}>
-          Simple, secure, and built to last.
+          Simple. Red. Timer.
         </div>
       </div>
     ),
