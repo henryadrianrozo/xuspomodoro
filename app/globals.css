@@ -283,9 +283,14 @@ a:hover {
    focusing the intention field fills the slot instead of inserting layout.
    Covers the hint line, its margin, and one 30px row of chips. The row never
    wraps to a second line now (it scrolls horizontally instead), so this never
-   needs to grow past one row regardless of how many chips exist. */
+   needs to grow past one row regardless of how many chips exist. The hint
+   sentence is wider than its own 340px max-width, so it always wraps to two
+   lines: floor is sized for that two-line hint plus the chip row (~88.5px),
+   not for viewport height, since nothing in here actually scales with vh. A
+   smaller floor here used to let the content overflow into stack-gap and get
+   painted over by the focus circle on shorter screens. */
 .chip-slot {
-  height: clamp(60px, 9vh, 76px);
+  height: clamp(96px, 11vh, 110px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -313,7 +318,7 @@ a:hover {
   overflow-x: auto;
   overflow-y: hidden;
   gap: 7px;
-  justify-content: flex-start;
+  justify-content: center;
   margin-top: 10px;
   scrollbar-width: none;
   -ms-overflow-style: none;
