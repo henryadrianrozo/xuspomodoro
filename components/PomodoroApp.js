@@ -12,7 +12,7 @@ import { setFavicon, setTitle } from '@/lib/chrome';
 import { DAY_MS, clock, dateLabel, fmtDur, startOfDay, timeOf, uid } from '@/lib/format';
 import { SITE_NAME } from '@/lib/site';
 import { clear, load, resolveTheme, save } from '@/lib/storage';
-import { DEFAULTS, TIER, durationOf, isMini } from '@/lib/tiers';
+import { DEFAULTS, TIER, durationOf, isAutoDark, isMini } from '@/lib/tiers';
 import { exportCSV, exportJSON, importJSON } from '@/lib/transfer';
 
 const EMPTY = { settings: DEFAULTS, sessions: [], chips: [], active: null };
@@ -33,11 +33,9 @@ function record(sessions, active) {
   ]);
 }
 
-function fireNotification(kind, enabled) {
+function fireNotification(enabled, body) {
   if (!enabled || typeof Notification === 'undefined') return;
   if (Notification.permission !== 'granted') return;
-  const body =
-    kind === 'focus' ? 'Focus session complete' : isMini(kind) ? 'Timer complete' : 'Break complete';
   try {
     // eslint-disable-next-line no-new
     new Notification(SITE_NAME, { body });
@@ -72,6 +70,7 @@ export default function PomodoroApp() {
   // choice) used to read the same as granted and fail silently.
   const [notifyPermission, setNotifyPermission] = useState('default');
   const [sysDark, setSysDark] = useState(false);
+  const [autoDark, setAutoDark] = useState(false);
   const [importError, setImportError] = useState('');
 
   // The interval and the window keydown listener are set up once and need the
@@ -97,6 +96,7 @@ export default function PomodoroApp() {
 
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     setSysDark(mq.matches);
+    setAutoDark(isAutoDark());
     setNotifyPermission(typeof Notification !== 'undefined' ? Notification.permission : 'unsupported');
     setData(next);
     setMounted(true);
@@ -111,12 +111,24 @@ export default function PomodoroApp() {
     save(data);
   }, [data, mounted]);
 
+  // A separate, coarse interval from the 250ms timer tick above, which only
+  // runs while a session is active. The Auto theme has to keep flipping at
+  // the hour boundary even when idle, but a minute of slack is invisible.
+  useEffect(() => {
+    if (!mounted) return;
+    const id = setInterval(() => setAutoDark(isAutoDark()), 60000);
+    return () => clearInterval(id);
+  }, [mounted]);
+
   useEffect(() => {
     // Guarded on mounted so this never overwrites the inline no-flash script's
     // decision with the pre-load default.
     if (!mounted) return;
-    document.documentElement.setAttribute('data-theme', resolveTheme(data.settings.theme, sysDark));
-  }, [mounted, data.settings.theme, sysDark]);
+    document.documentElement.setAttribute(
+      'data-theme',
+      resolveTheme(data.settings.theme, sysDark, autoDark)
+    );
+  }, [mounted, data.settings.theme, sysDark, autoDark]);
 
   // ---- timer control
 
@@ -126,7 +138,16 @@ export default function PomodoroApp() {
     if (!a) return;
     setData((prev) => ({ ...prev, active: null, sessions: record(prev.sessions, a) }));
     if (current.settings.sound) audio.play(current.settings.soundKind);
-    fireNotification(a.kind, current.settings.notify);
+
+    let body =
+      a.kind === 'focus' ? 'Focus session complete' : isMini(a.kind) ? 'Timer complete' : 'Break complete';
+    if (a.kind === 'focus') {
+      const dayStart = startOfDay(Date.now());
+      const todayFocusCount =
+        current.sessions.filter((s) => s.type === 'focus' && s.ts >= dayStart).length + 1;
+      if (todayFocusCount % 4 === 0) body = 'Focus session complete. Time for the long break.';
+    }
+    fireNotification(current.settings.notify, body);
   }, []);
 
   const reset = useCallback(() => {

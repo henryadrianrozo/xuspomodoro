@@ -49,8 +49,10 @@ export const viewport = {
 
 // Runs before first paint so a dark-theme user never sees a white flash. It
 // reads the same single storage key the app writes, and fails silently to
-// light, which is the default anyway.
-const themeScript = `(function(){try{var s=JSON.parse(localStorage.getItem('${STORAGE_KEY}')||'null');var t=(s&&s.settings&&s.settings.theme)||'light';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})()`;
+// light, which is the default anyway. The 'auto' hour check (dark 8pm-7am
+// local time) mirrors lib/tiers.js's isAutoDark, duplicated here in plain JS
+// since this inline script runs before hydration and cannot import modules.
+const themeScript = `(function(){try{var s=JSON.parse(localStorage.getItem('${STORAGE_KEY}')||'null');var t=(s&&s.settings&&s.settings.theme)||'light';var h=new Date().getHours();var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches)||(t==='auto'&&(h>=20||h<7));document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})()`;
 
 const siteSchema = {
   '@context': 'https://schema.org',

@@ -1176,6 +1176,17 @@ a:hover {
   margin: 0 0 16px;
 }
 
+.about-h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 26px 0 8px;
+}
+
+.about-h3:first-of-type {
+  margin-top: 22px;
+}
+
 .about-body {
   font-size: 15px;
   line-height: 1.7;
@@ -1205,13 +1216,21 @@ a:hover {
   border-bottom: 0.5px solid var(--brand);
 }
 
+/* display: none rather than a JS-conditional unmount, so the content stays in
+   the server-rendered HTML and a crawler that never runs JavaScript still
+   reads it, even though a first-time human visitor sees it collapsed. */
 .about-more {
+  display: none;
   font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
   margin-top: 18px;
   padding-left: 16px;
   border-left: 0.5px solid var(--hairline);
+}
+
+.about-more.is-open {
+  display: block;
 }
 
 .about-more p {
@@ -1230,5 +1249,5 @@ a:hover {
 }
 
 .about-us {
-  font-weight: 500;
+  font-weight: 700;
 }

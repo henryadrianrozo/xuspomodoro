@@ -44,7 +44,7 @@ export default function InfoPopover({ open, onOpen, onClose, onToggle }) {
             </Link>
             <div className="hair" />
             <div className="popover-line">
-              Enjoying what we do. Tips are greatly appreciated. This is independently run and hosted.
+              Enjoying this app. Tips are greatly appreciated. This is independently run and hosted.
             </div>
             <a
               className="popover-about"

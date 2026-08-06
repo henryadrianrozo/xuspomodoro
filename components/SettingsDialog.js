@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import Switch from '@/components/Switch';
 import { CloseIcon } from '@/components/Icons';
-import { DURATION_LIMITS, SOUND_KINDS, THEME_OPTIONS } from '@/lib/tiers';
+import { DURATION_LIMITS, DURATION_PRESETS, SOUND_KINDS, THEME_OPTIONS } from '@/lib/tiers';
 
 // Clamping on every keystroke means clearing the field to retype snaps it to
 // the minimum and fights you. The draft is free while the field has focus and
@@ -104,6 +105,28 @@ export default function SettingsDialog({
             max={DURATION_LIMITS.long[1]}
             onCommit={(v) => onSetting({ long: v })}
           />
+        </div>
+        <div className="pill-row" style={{ marginTop: '10px' }}>
+          {DURATION_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className={`pill${
+                settings.focus === p.focus && settings.short === p.short && settings.long === p.long
+                  ? ' is-on'
+                  : ''
+              }`}
+              aria-pressed={
+                settings.focus === p.focus && settings.short === p.short && settings.long === p.long
+              }
+              onClick={() => onSetting({ focus: p.focus, short: p.short, long: p.long })}
+            >
+              {p.name}
+            </button>
+          ))}
+        </div>
+        <div className="note" style={{ marginTop: '8px' }}>
+          Not sure? <Link className="inline-link" href="/about">Learn more about the technique</Link>.
         </div>
 
         {/* No names here: the button face always shows the number alone. */}
