@@ -4,10 +4,10 @@ Read this first. It records what the project is, where the design came from,
 which handoff decisions were deliberately overridden, and what is deliberately
 not built.
 
-**Live:** https://pomodoro.xusall.com (planned) · **Host:** Vercel project
-`xuspomodoro` (not yet linked) · **Stack:** Next.js 14 App Router, plain CSS,
-zero UI dependencies. No database, no accounts, no runtime data fetching, no
-network calls of any kind.
+**Live:** https://pomodoro.xusall.com · **Host:** Vercel project `xuspomodoro`
+(linked, production deployment on `main`) · **Stack:** Next.js 14 App Router,
+plain CSS, zero UI dependencies. No database, no accounts, no runtime data
+fetching, no network calls of any kind.
 
 ## The mission, in one line
 
@@ -235,14 +235,21 @@ settings item not already present, or any modal other than settings. Breaks are
 always started by the user. If a feature would need a sentence of explanation on
 screen, it does not belong.
 
+**One registered exception:** the duration preset pills in Settings
+(`DURATION_PRESETS` in `lib/tiers.js`, rendered in `SettingsDialog.js`). They
+fill the three existing duration fields at once rather than adding a new
+persisted setting, and they link to `/about` for anyone unsure what 50/10
+means. A deliberate, explained departure from "no settings item not already
+present," the same way the brand-red override above is a registered exception
+rather than silent drift.
+
 The prototype seeded a week of sample sessions on first visit so the history was
 demonstrable. That seed is deliberately absent here; the real empty states show.
 
 ## Next moves
 
-1. **Link the Vercel project and point `pomodoro.xusall.com` at it.** Nothing in
-   the code needs to change; `lib/site.js` already names the host.
-2. **Add the product card to the parent site.** One entry in
-   `~/projects/xusall/lib/products.js` (`PRODUCT_URLS.pomodoro` plus a `PRODUCTS`
-   array card). That file is built so this is the only change needed.
-3. **Sitemap submission** to Search Console and Bing, once live.
+The Vercel project is linked, `pomodoro.xusall.com` is assigned and serving
+production, and the parent site's product card
+(`~/projects/xusall/lib/products.js`) already points at it. What's left:
+
+1. **Sitemap submission** to Search Console and Bing.
