@@ -13,8 +13,7 @@ export default function ChipRow({
   onStartDraft,
   onDraftChange,
   onDraftKey,
-  onDraftBlur,
-  atMax
+  onDraftBlur
 }) {
   return (
     <>
@@ -53,19 +52,15 @@ export default function ChipRow({
           );
         })}
         {draft === null ? (
-          !atMax && (
-            <button
-              type="button"
-              className="chip-add"
-              aria-label="New chip"
-              onMouseDown={(e) => {
-                e.preventDefault();
-                onStartDraft();
-              }}
-            >
-              +
-            </button>
-          )
+          <button
+            type="button"
+            className="chip-add"
+            aria-label="New chip"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              onStartDraft();
+            }}
+          />
         ) : (
           <input
             className="chip-input"
@@ -73,7 +68,7 @@ export default function ChipRow({
             onChange={(e) => onDraftChange(e.target.value)}
             onKeyDown={onDraftKey}
             onBlur={onDraftBlur}
-            placeholder="Name"
+            placeholder="Chip name"
             aria-label="New chip name"
             autoFocus
           />

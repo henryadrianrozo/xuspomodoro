@@ -309,7 +309,9 @@ a:hover {
    (a two-finger trackpad swipe, no JS needed) rather than wrapping to a
    second line, which is what used to crowd the space above the focus circle.
    The scrollbar itself stays hidden across engines; the row still scrolls,
-   there's just no visible track. */
+   there's just no visible track. An edge mask fades out whatever chip sits at
+   either boundary, so it reads as "more chips, scroll" instead of a chip
+   silently sliced in half. */
 .chip-row {
   width: 400px;
   max-width: 100%;
@@ -322,6 +324,14 @@ a:hover {
   margin-top: 10px;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 14px,
+    #000 calc(100% - 14px),
+    transparent
+  );
 }
 
 .chip-row::-webkit-scrollbar {
@@ -378,7 +388,11 @@ a:hover {
   border-color: var(--muted);
 }
 
+/* Drawn with pseudo-elements rather than a "+" glyph: a font's line-box
+   metrics don't put the character's visible ink at the box's true center,
+   so it read as off-center no matter how the flexbox centering was tuned. */
 .chip-add {
+  position: relative;
   height: 30px;
   width: 30px;
   border-radius: 999px;
@@ -386,12 +400,28 @@ a:hover {
   background: none;
   color: var(--subtle);
   flex-shrink: 0;
-  font-size: 15px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 0;
+}
+
+.chip-add::before,
+.chip-add::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+}
+
+.chip-add::before {
+  width: 9px;
+  height: 1.5px;
+  transform: translate(-50%, -50%);
+}
+
+.chip-add::after {
+  width: 1.5px;
+  height: 9px;
+  transform: translate(-50%, -50%);
 }
 
 .chip-input {

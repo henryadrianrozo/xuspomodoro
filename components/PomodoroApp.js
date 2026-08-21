@@ -388,7 +388,7 @@ export default function PomodoroApp() {
 
   const commitNewChip = () => {
     const name = (chipDraft || '').trim();
-    if (!name || data.chips.some((c) => c.name === name) || data.chips.length >= 20) {
+    if (!name || data.chips.some((c) => c.name === name)) {
       setChipDraft(null);
       return;
     }
@@ -532,7 +532,6 @@ export default function PomodoroApp() {
                 if (e.key === 'Enter') commitNewChip();
               }}
               onDraftBlur={() => setChipDraft(null)}
-              atMax={data.chips.length >= 20}
             />
           )}
         </div>
