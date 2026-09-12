@@ -1,9 +1,11 @@
 # XUsPomodoro project brain
 
 <!-- STATUS:BEGIN -->
-**Updated:** 2026-09-12 · `f47832e`  
-**State:** Live. Focus timer, two manual breaks, three quick timers, browser-local history.  
-**Next:** Nothing outstanding. Last change re-triggered a build on the reconnected Git integration.
+**Updated:** 2026-09-12 · `7370e84`  
+**State:** Live at pomodoro.xusall.com. One focus timer, two breaks that never start on their own, three quick timers, browser-local history.  
+**Last shipped:** The tomato favicon and a chip-row fix: centered plus icon, clearer input label, unlimited chips. Then a redeploy on the reconnected Git integration.  
+**Missing:** Nothing outstanding in the product.  
+**Next:** Nothing queued. It is absent from the XUsAll site, so it should be added there.
 <!-- STATUS:END -->
 
 Read this first. It records what the project is, where the design came from,
