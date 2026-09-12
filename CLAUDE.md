@@ -1,5 +1,11 @@
 # XUsPomodoro project brain
 
+<!-- STATUS:BEGIN -->
+**Updated:** 2026-09-12 · `f47832e`  
+**State:** Live. Focus timer, two manual breaks, three quick timers, browser-local history.  
+**Next:** Nothing outstanding. Last change re-triggered a build on the reconnected Git integration.
+<!-- STATUS:END -->
+
 Read this first. It records what the project is, where the design came from,
 which handoff decisions were deliberately overridden, and what is deliberately
 not built.
@@ -253,3 +259,15 @@ production, and the parent site's product card
 (`~/projects/xusall/lib/products.js`) already points at it. What's left:
 
 1. **Sitemap submission** to Search Console and Bing.
+
+## Status block
+
+At the end of a session, and in the same commit as any feature-sized piece of
+work, update the `STATUS:BEGIN`/`STATUS:END` block at the top of
+`CLAUDE.md`: the date, the current commit hash, and the
+State / Blocked / Next lines. Keep it to those few lines; the detail belongs in
+the prose below it.
+
+`~/Projects/PROJECT_STATUS.md` is generated from that block, so it is the only
+place this project's status needs to be written. Nothing is copied anywhere
+else by hand.
