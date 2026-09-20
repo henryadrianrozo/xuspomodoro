@@ -5,7 +5,7 @@
 **State:** Live at pomodoro.xusall.com. One focus timer, two breaks that never start on their own, three quick timers, browser-local history.  
 **Last shipped:** The tomato favicon and a chip-row fix: centered plus icon, clearer input label, unlimited chips. Then a redeploy on the reconnected Git integration.  
 **Missing:** Nothing outstanding in the product.  
-**Next:** Nothing queued. It is absent from the XUsAll site, so it should be added there.
+**Next:** Nothing queued. The card on www.xusall.com has been live since 2026-08-04; the old note here saying it was missing was wrong.
 <!-- STATUS:END -->
 
 Read this first. It records what the project is, where the design came from,
