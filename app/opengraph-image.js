@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { ogFonts } from '@/lib/ogFont';
 
 // Social share preview card.
 //
@@ -9,7 +10,7 @@ export const alt = 'XUsPomodoro: a simple, secure, robust Pomodoro timer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function OgImage() {
+export default async function OgImage() {
   return new ImageResponse(
     (
       <div
@@ -58,6 +59,6 @@ export default function OgImage() {
         </div>
       </div>
     ),
-    size
+    { ...size, fonts: await ogFonts() }
   );
 }

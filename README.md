@@ -19,7 +19,7 @@ npm run build
 npm start
 ```
 
-Next.js 14 App Router, React 18, plain CSS, zero UI dependencies.
+Next.js 16 App Router, React 19, plain CSS, zero UI dependencies.
 
 ## Where things are
 
