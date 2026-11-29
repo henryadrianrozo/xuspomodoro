@@ -31,7 +31,7 @@ Next.js 16 App Router, React 19, plain CSS, zero UI dependencies.
 | `lib/` | Storage, formatting, tier geometry, audio, tab chrome, import and export |
 | `public/sw.js` | Service worker, app shell only |
 | `design_handoff_pomodoro_timer/` | The original design handoff. Historical record, do not edit |
-| `CLAUDE.md` | Project brain. Read before changing anything |
+| `AGENTS.md` | Project brain for any coding agent. Read before changing anything (`CLAUDE.md` just imports it) |
 | `DESIGN_SYSTEM.md` | The design rules, and a child of xusall's parent system |
 
 ## Your data
