@@ -13,7 +13,7 @@ which handoff decisions were deliberately overridden, and what is deliberately
 not built.
 
 **Live:** https://pomodoro.xusall.com · **Host:** Vercel project `xuspomodoro`
-(linked, production deployment on `main`) · **Stack:** Next.js 14 App Router,
+(linked, production deployment on `main`) · **Stack:** Next.js 16 App Router,
 plain CSS, zero UI dependencies. No database, no accounts, no runtime data
 fetching, no network calls of any kind.
 
