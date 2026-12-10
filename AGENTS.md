@@ -70,10 +70,10 @@ Everything else in the handoff stands as written.
    product colors come from the spectrum and are never invented per product, but
    the wordmark red and the focus tier fill are deliberately one color here: the
    brand color *is* the focus color. Registered in `DESIGN_SYSTEM.md`, the same
-   allowance XUsNotes took for its off-spectrum violet. **It lives in five files
+   allowance XUsNotes took for its off-spectrum violet. **It lives in three files
    and they must move together**, or the tab icon and the social card drift away
-   from the app: `app/globals.css`, `lib/chrome.js`, `app/icon.svg`,
-   `app/apple-icon.js`, `app/opengraph-image.js`.
+   from the app: `app/globals.css`, `lib/chrome.js`, `app/opengraph-image.js`.
+   (The app icon, `app/icon.png`, is the shared XUsAll ring icon, not the brand red.)
 5. **No shadows.** The handoff allowed two (info popover, settings dialog). The
    parent system bans them outright, so both were dropped. They keep their
    hairline; the dialog keeps its scrim. `grep box-shadow` should return nothing.
@@ -170,7 +170,7 @@ throwing.
 | `/sitemap.xml` | `app/sitemap.js` | Two URLs, hand-written. |
 | `/llms.txt` | `app/llms.txt/route.js` | Plain-text site map, llmstxt.org convention. |
 | `/manifest.webmanifest` | `app/manifest.js` | |
-| `/icon.svg`, `/apple-icon` | `app/icon.svg`, `app/apple-icon.js` | |
+| `/icon.png`, `/apple-icon.png` | `app/icon.png`, `app/apple-icon.png` | XUsAll ring icon, drawn by `design/AppIcon/make_icon.swift` (`web_icons.sh` regenerates). |
 | `/opengraph-image` | `app/opengraph-image.js` | Deliberately not `runtime = 'edge'`, see the comment in the file. |
 
 **Things that will bite you if you forget them:**
@@ -178,8 +178,8 @@ throwing.
 - `/about` sets its own bare title and canonical. Any new page must do the same
   or it will silently declare the home page as its canonical and inherit the
   root title template.
-- **Two different icons, on purpose.** `app/icon.svg` is the static identity: a
-  brand red circle, used by the manifest, the installed app, and social cards.
+- **Two different icons, on purpose.** `app/icon.png` is the static identity: the
+  XUsAll ring with a stopwatch, used by the manifest and the installed app.
   The *tab* icon is repainted at runtime by `lib/chrome.js` in the running
   tier's color (gray `#cdcfd0` when idle) on a `<link rel="icon" data-runtime>`
   element it owns. They are supposed to differ.

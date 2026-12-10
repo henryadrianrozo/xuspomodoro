@@ -29,9 +29,10 @@ violet `#7c4dff`, and for a stronger reason: the wordmark red and the focus
 timer fill are deliberately the same value. The brand color *is* the focus
 color. Splitting them would put two near-identical reds on screen at once.
 
-It lives in five files and they move together, or the tab icon and the social
+It lives in three files and they move together, or the tab icon and the social
 card drift away from the app: `app/globals.css` (`--focus-fill` and `--brand`),
-`lib/chrome.js`, `app/icon.svg`, `app/apple-icon.js`, `app/opengraph-image.js`.
+`lib/chrome.js`, `app/opengraph-image.js`. The app icon (`app/icon.png`) is the
+shared XUsAll ring icon instead, drawn by `design/AppIcon/make_icon.swift`.
 
 **3. Hairlines are 0.5px, not 1px.** Everything in this interface is small and
 quiet, and a 1px rule reads as heavy at this scale. Borders and dividers are
