@@ -41,8 +41,8 @@
   --mini-face: #e8d6ae;
 
   /* The one brand color, and the focus tier fill. Same value on purpose: the
-     brand color is the focus color. It also lives in lib/chrome.js,
-     app/icon.svg, app/apple-icon.js, and app/opengraph-image.js. Move all five
+     brand color is the focus color. It also lives in lib/chrome.js and
+     app/opengraph-image.js. Move all three
      together or the tab icon and the social card drift from the app. */
   --brand: #ff3b30;
 
